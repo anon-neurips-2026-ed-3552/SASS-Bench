@@ -1,0 +1,98 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-017-warp-special"
+name = "Warp-specialized producer-consumer with mbarrier"
+description = "Warp 0 repeatedly loads 128-element tiles into shared memory while warps 1-4 consume them across two barrier phases"
+
+[datagen]
+seed = 42
+target = "data"
+n = 256
+output_fn = "warp_specialized"
+agent_script = true
+
+[[variants]]
+name = "positive"
+min = 0
+max = 1000
+
+[[variants]]
+name = "signed"
+min = -500
+max = 500
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 4
+bits = 32
+
+[[extract.probes]]
+instr = 29
+reg = "R2"
+warp = 0
+
+[[extract.probes]]
+instr = 54
+reg = "R4"
+warp = 1
+
+[[extract.probes]]
+instr = 67
+reg = "R11"
+warp = 1
+
+[[extract.probes]]
+instr = 81
+reg = "R6"
+warp = 0
+
+[[extract.probes]]
+instr = 95
+reg = "R5"
+warp = 1
+
+[[extract.probes]]
+instr = 110
+reg = "R4"
+warp = 1
+
+[[extract.probes]]
+instr = 110
+reg = "R4"
+warp = 3
+
+[launch]
+grid = [1, 1, 1]
+block = [160, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "data"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 256
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["memory_hierarchy", "parallel_coordination", "control_flow", "asynchronous_pipeline"]
+tags = ["shared_memory", "multi_warp_coordination", "control_flow_divergence", "mbarrier"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

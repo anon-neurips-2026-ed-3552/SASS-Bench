@@ -1,0 +1,94 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-018-tma-reduce"
+name = "TMA bulk copy + tree reduction"
+description = "Tensor Memory Accelerator (cp.async.bulk.tensor) loads 256 int32 from global to shared memory, then tree reduction. Current checkpoints focus on deterministic post-wait state after TMA completion."
+
+[datagen]
+seed = 42
+target = "data"
+n = 256
+output_fn = "tma_reduce"
+
+[[variants]]
+name = "positive"
+min = 0
+max = 1000
+
+[[variants]]
+name = "signed"
+min = -500
+max = 500
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 1
+bits = 32
+
+[launch]
+grid = [1, 1, 1]
+block = [256, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "data"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 256
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["memory_hierarchy", "parallel_coordination", "asynchronous_pipeline"]
+tags = ["shared_memory", "multi_warp_coordination", "tma_async_copy", "mbarrier"]
+review_status = "deterministic_probes_only_2026-03-31"
+review_notes = [
+  "A non-deterministic TMA descriptor-address probe was removed.",
+  "The remaining checkpoints cover deterministic post-wait state; this problem should gain additional deterministic TMA-specific checkpoints when raw data is regenerated.",
+]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"
+
+# UTMALDG at instr 41 removed: R0 contains a hardware-assigned TMA descriptor
+# address that is non-deterministic across runs. Per [[WI-2026-03-31-002]].
+
+[[extract.probes]]
+instr = 51
+reg = "R0"
+
+[[extract.probes]]
+instr = 54
+reg = "R0"
+
+[[extract.probes]]
+instr = 56
+reg = "R2"
+
+[[extract.probes]]
+instr = 67
+reg = "R3"
+
+[[extract.probes]]
+instr = 69
+reg = "R3"
+
+[[extract.probes]]
+instr = 80
+reg = "R5"

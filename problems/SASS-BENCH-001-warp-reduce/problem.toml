@@ -1,0 +1,107 @@
+# Per [[ADR-0002]], [[ADR-0003]]: single source of truth for benchmark problem.
+
+[problem]
+id = "SASS-BENCH-001-warp-reduce"
+name = "Warp butterfly reduction"
+description = "Sum 32 integers via SHFL.BFLY butterfly reduction pattern"
+
+[datagen]
+seed = 42
+target = "input"
+n = 32
+output_fn = "sum"
+
+[[variants]]
+name = "positive"
+min = 0
+max = 1000
+
+[[variants]]
+name = "signed"
+min = -1000
+max = 1000
+
+[[variants]]
+name = "small"
+min = -10
+max = 10
+
+[extract]
+target_warp = -1  # Blackwell maps single-warp launches to warp 1, not 0
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 1
+bits = 32
+
+[[extract.probes]]
+instr = 12
+reg = "R3"
+
+[[extract.probes]]
+instr = 14
+reg = "R3"
+
+[[extract.probes]]
+instr = 15
+reg = "R0"
+
+[[extract.probes]]
+instr = 16
+reg = "R0"
+
+[[extract.probes]]
+instr = 17
+reg = "R5"
+
+[[extract.probes]]
+instr = 18
+reg = "R5"
+
+[[extract.probes]]
+instr = 19
+reg = "R4"
+
+[[extract.probes]]
+instr = 20
+reg = "R4"
+
+[[extract.probes]]
+instr = 21
+reg = "R7"
+
+[[extract.probes]]
+instr = 24
+reg = "R7"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 32
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["parallel_coordination"]
+tags = ["warp_primitives"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

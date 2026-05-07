@@ -1,0 +1,120 @@
+# Per [[ADR-0002]], [[ADR-0003]]: single source of truth for benchmark problem.
+
+[problem]
+id = "SASS-BENCH-015-multi-cta-reduce"
+name = "Partitioned reduction across 2 CTAs"
+description = "512 elements split across 2 CTAs; each CTA reduces its own slice, then CTA 0 waits for both partials and finalizes the total"
+
+[datagen]
+seed = 42
+target = "data"
+n = 512
+output_fn = "partitioned_reduce"
+
+[[variants]]
+name = "positive"
+min = 0
+max = 1000
+
+[[variants]]
+name = "signed"
+min = -500
+max = 500
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "partials"
+arg_idx = 1
+n = 2
+bits = 32
+
+[[extract.outputs]]
+name = "total"
+arg_idx = 2
+n = 1
+bits = 32
+
+[[extract.probes]]
+instr = 11
+reg = "R4"
+cta = 0
+
+[[extract.probes]]
+instr = 11
+reg = "R4"
+cta = 1
+
+[[extract.probes]]
+instr = 22
+reg = "R6"
+cta = 0
+
+[[extract.probes]]
+instr = 22
+reg = "R6"
+cta = 1
+
+[[extract.probes]]
+instr = 67
+reg = "R7"
+cta = 0
+
+[[extract.probes]]
+instr = 67
+reg = "R7"
+cta = 1
+
+[[extract.probes]]
+instr = 92
+reg = "R0"
+cta = 0
+
+[[extract.probes]]
+instr = 95
+reg = "R7"
+cta = 0
+
+[launch]
+grid = [2, 1, 1]
+block = [256, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "data"
+type = "int32*"
+
+[[inputs]]
+name = "partials"
+type = "int32*"
+
+[[inputs]]
+name = "total"
+type = "int32*"
+
+[[inputs]]
+name = "ready"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 512
+
+[expected_outputs.arrays.partials]
+type = "int32"
+
+[expected_outputs.arrays.total]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["memory_hierarchy", "parallel_coordination"]
+tags = ["shared_memory", "multi_warp_coordination", "multi_cta", "global_memory_synchronization"]
+dedupe_group = "reduction"
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

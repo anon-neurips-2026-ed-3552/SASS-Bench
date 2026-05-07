@@ -1,0 +1,19 @@
+config_name,model,condition,benchmark_score,perfect,high_partial,mid_partial,low_partial,zero
+gpt-5.5,GPT-5.5,llm-with-python,0.858632,27,8,15,0,0
+gpt-5.4,GPT-5.4,llm-with-python,0.777464,26,3,21,0,0
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,0.769986,20,7,23,0,0
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,0.744828,18,8,24,0,0
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,0.715768,20,6,22,2,0
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,0.692848,19,6,24,1,0
+glm-5.1,GLM-5.1,llm-with-python,0.6791,16,7,22,3,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,0.653256,15,8,25,1,1
+kimi-k2.6,Kimi K2.6,llm-with-python,0.60192,15,4,22,5,4
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,0.563856,10,7,24,5,4
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,0.549638,12,3,26,8,1
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,0.533204,9,5,32,4,0
+minimax-m2.7,MiniMax M2.7,llm-with-python,0.212466,1,2,13,27,7
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,0.164962,3,3,4,0,40
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,0.159682,5,1,4,0,40
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,0.149578,4,1,5,0,40
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,0.133874,0,0,11,33,6
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,0.099398,0,0,8,31,11

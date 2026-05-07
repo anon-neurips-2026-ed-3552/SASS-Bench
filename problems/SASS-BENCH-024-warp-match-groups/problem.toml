@@ -1,0 +1,92 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-024-warp-match-groups"
+name = "Warp match-any grouped signatures"
+description = "A single warp forms key-based groups with __match_any_sync, derives each group's leader and size, and computes a per-group signature from the grouped values. Correct answers require understanding MATCH/VOTE-style grouping rather than only full-warp shuffle behavior."
+
+[datagen]
+seed = 42
+target = "data"
+n = 32
+output_fn = "warp_match_groups"
+
+[[variants]]
+name = "balanced_groups"
+
+[[variants]]
+name = "alternating_groups"
+
+[[variants]]
+name = "ragged_groups"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 32
+bits = 32
+
+# These probes intentionally sample the live register state immediately before or
+# after MATCH/VOTE/SHFL collectives, even when the destination register for the
+# current instruction is not the most informative value. The goal is to expose
+# group masks, carried state, and reduced signatures that survive compiler
+# scheduling, not only the lexical destination of each opcode.
+
+[[extract.probes]]
+instr = 9
+reg = "R2"
+
+[[extract.probes]]
+instr = 11
+reg = "R20"
+
+[[extract.probes]]
+instr = 13
+reg = "R2"
+
+[[extract.probes]]
+instr = 143
+reg = "R21"
+
+[[extract.probes]]
+instr = 159
+reg = "R10"
+
+[[extract.probes]]
+instr = 163
+reg = "R3"
+point = "before"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "data"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 32
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["parallel_coordination", "control_flow"]
+tags = ["warp_primitives", "control_flow_divergence"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

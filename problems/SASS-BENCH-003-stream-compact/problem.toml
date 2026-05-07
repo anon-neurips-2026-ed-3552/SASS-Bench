@@ -1,0 +1,100 @@
+# Per [[ADR-0002]], [[ADR-0003]]: single source of truth for benchmark problem.
+
+[problem]
+id = "SASS-BENCH-003-stream-compact"
+name = "Stream compaction via warp ballot + popcount"
+description = "Filter positive elements using __ballot_sync and __popc for prefix-sum indexing"
+
+[datagen]
+seed = 42
+target = "input"
+n = 32
+output_fn = "compact"
+
+[[variants]]
+name = "positive"
+min = 1
+max = 1000
+
+[[variants]]
+name = "signed"
+min = -1000
+max = 1000
+
+[[variants]]
+name = "small"
+min = -10
+max = 10
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 32
+bits = 32
+
+[[extract.outputs]]
+name = "count"
+arg_idx = 2
+n = 1
+bits = 32
+
+[[extract.probes]]
+instr = 13
+reg = "R7"
+
+[[extract.probes]]
+instr = 19
+reg = "R11"
+
+[[extract.probes]]
+instr = 21
+reg = "R0"
+
+[[extract.probes]]
+instr = 22
+reg = "R3"
+
+[[extract.probes]]
+instr = 26
+reg = "R5"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "count"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 32
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[expected_outputs.arrays.count]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["control_flow", "parallel_coordination"]
+tags = ["control_flow_divergence", "warp_primitives"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

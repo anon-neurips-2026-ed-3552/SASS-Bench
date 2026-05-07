@@ -1,0 +1,97 @@
+# Per [[ADR-0002]], [[ADR-0003]]: single source of truth for benchmark problem.
+
+[problem]
+id = "SASS-BENCH-012-softmax"
+name = "Softmax with MUFU transcendentals"
+description = "softmax(x)_i = exp(x_i - max(x)) / sum(exp(x_j - max(x))) via shared-memory max/sum reductions and MUFU.EX2 + MUFU.RCP"
+
+[datagen]
+seed = 42
+target = "input"
+n = 256
+output_fn = "softmax"
+
+[[variants]]
+name = "narrow"
+min = -5
+max = 5
+
+[[variants]]
+name = "wide"
+min = -50
+max = 50
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: dump output buffer after kernel completion.
+# Needed because MUFU.EX2/MUFU.RCP results differ from Python math.exp by ~1 ULP.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 256
+bits = 32
+
+[[extract.probes]]
+instr = 8
+reg = "R0"
+
+[[extract.probes]]
+instr = 26
+reg = "R6"
+
+[[extract.probes]]
+instr = 69
+reg = "R5"
+
+[[extract.probes]]
+instr = 77
+reg = "R5"
+
+[[extract.probes]]
+instr = 78
+reg = "R0"
+
+[[extract.probes]]
+instr = 83
+reg = "R4"
+
+[[extract.probes]]
+instr = 126
+reg = "R4"
+
+[[extract.probes]]
+instr = 132
+reg = "R7"
+
+[launch]
+grid = [1, 1, 1]
+block = [256, 1, 1]
+shared_mem_bytes = 0  # Statically allocated (256 × 4 = 1024 bytes)
+
+[[inputs]]
+name = "input"
+type = "float32*"
+
+[[inputs]]
+name = "output"
+type = "float32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 256
+
+[expected_outputs.arrays.output]
+type = "float32"
+# MUFU.EX2/MUFU.RCP chain — faithful rounding, ±1 ULP variance. Per [[ADR-0010]].
+ulp_tolerance = 1
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["memory_hierarchy", "parallel_coordination"]
+tags = ["shared_memory", "multi_warp_coordination"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

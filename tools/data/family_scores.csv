@@ -1,0 +1,109 @@
+config_name,model,macro_key,condition,include_in_main,family,mean_score,num_problems
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,SIMT,0.956912,17
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,Addr,0.97,5
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,CTA,0.6672,4
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,Num,0.90286,5
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,TMA,0.833325,4
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,Inf,0.75318,15
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,SIMT,0.947729,17
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,Addr,0.87,5
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,CTA,0.677975,4
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,Num,0.8916,5
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,TMA,0.777775,4
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,Inf,0.542053,15
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,SIMT,0.879129,17
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,Addr,0.91096,5
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,CTA,0.735725,4
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,Num,0.65176,5
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,TMA,0.8184,4
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,Inf,0.634933,15
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,SIMT,0.883906,17
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,Addr,0.97,5
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,CTA,0.76585,4
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,Num,0.7216,5
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,TMA,0.7691,4
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,Inf,0.507813,15
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,SIMT,0.896647,17
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,Addr,0.865,5
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,CTA,0.631075,4
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,Num,0.64826,5
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,TMA,0.65105,4
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,Inf,0.523373,15
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,SIMT,0.876753,17
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,Addr,0.86166,5
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,CTA,0.628575,4
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,Num,0.76036,5
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,TMA,0.474975,4
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,Inf,0.480887,15
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,SIMT,0.833759,17
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,Addr,0.91,5
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,CTA,0.600225,4
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,Num,0.76858,5
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,TMA,0.416675,4
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,Inf,0.48804,15
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,SIMT,0.813647,17
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,Addr,0.86428,5
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,CTA,0.75,4
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,Num,0.57584,5
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,TMA,0.47585,4
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,Inf,0.448453,15
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,SIMT,0.730406,17
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,Addr,0.77096,5
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,CTA,0.689075,4
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,Num,0.61946,5
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,TMA,0.619,4
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,Inf,0.366313,15
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,SIMT,0.755353,17
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,Addr,0.66316,5
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,CTA,0.59285,4
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,Num,0.3416,5
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,TMA,0.50025,4
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,Inf,0.39704,15
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,SIMT,0.752194,17
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,Addr,0.59856,5
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,CTA,0.51215,4
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,Num,0.38374,5
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,TMA,0.3434,4
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,Inf,0.36928,15
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,SIMT,0.419976,17
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,Addr,0.14478,5
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,CTA,0.211175,4
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,Num,0.03302,5
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,TMA,0.05835,4
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,Inf,0.101107,15
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,SIMT,0.664271,17
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,Addr,0.90334,5
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,CTA,0.59855,4
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,Num,0.24348,5
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,TMA,0.7255,4
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,Inf,0.343933,15
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,SIMT,0.2449,17
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,Addr,0.05,5
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,CTA,0.10455,4
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,Num,0.05842,5
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,TMA,0.07085,4
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,Inf,0.08578,15
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,SIMT,0.206706,17
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,Addr,0.05,5
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,CTA,0.03945,4
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,Num,0.06348,5
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,TMA,0.020825,4
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,Inf,0.04316,15
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,SIMT,0.176471,17
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,Addr,0.0,5
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,CTA,0.1,4
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,Num,0.69786,5
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,TMA,0.132025,4
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,Inf,0.03778,15
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,SIMT,0.1451,17
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,Addr,0.0,5
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,CTA,0.1,4
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,Num,0.6966,5
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,TMA,0.140625,4
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,Inf,0.03778,15
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,SIMT,0.160888,17
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,Addr,0.0,5
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,CTA,0.25,4
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,Num,0.6741,5
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,TMA,0.140625,4
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,Inf,0.038667,15

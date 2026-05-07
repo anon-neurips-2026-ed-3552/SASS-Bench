@@ -1,0 +1,101 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-040-swish-glu-fused"
+name = "Swish-GLU fused epilogue"
+description = "A single warp evaluates a fused activation epilogue: one stream passes through swish, a second stream is adjusted by a lane-dependent branch on a bias stream, then both are multiplied and shifted before quantization. Correct answers require following a longer mixed activation path than simple SwiGLU."
+
+[datagen]
+seed = 42
+target = "input"
+n = 192
+output_fn = "swish_glu_fused"
+
+[[variants]]
+name = "smooth"
+
+[[variants]]
+name = "offset_branch"
+
+[[variants]]
+name = "signed_mix"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 64
+bits = 32
+
+[[extract.probes]]
+instr = 8
+reg = "R6"
+warp = 0
+
+[[extract.probes]]
+instr = 23
+reg = "R7"
+warp = 0
+
+[[extract.probes]]
+instr = 33
+reg = "R5"
+warp = 0
+
+[[extract.probes]]
+instr = 34
+reg = "R9"
+warp = 0
+
+[[extract.probes]]
+instr = 40
+reg = "R2"
+warp = 0
+
+[[extract.probes]]
+instr = 41
+reg = "R0"
+warp = 0
+
+[[extract.probes]]
+instr = 46
+reg = "R0"
+warp = 0
+
+[[extract.probes]]
+instr = 48
+reg = "R5"
+warp = 0
+
+[launch]
+grid = [1, 1, 1]
+block = [64, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "float*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 64
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["numeric_representation", "special_math"]
+tags = ["mixed_precision", "transcendentals"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

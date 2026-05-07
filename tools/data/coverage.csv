@@ -1,0 +1,19 @@
+config_name,model,macro_key,condition,include_in_main,total_items,valid_items,server_errors,client_errors,parse_errors,not_attempted,coverage_pct,imputable_missing,non_imputable
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,135,135,0,0,0,0,100.0,0,0
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,135,135,0,0,0,0,100.0,0,0
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,135,135,0,0,0,0,100.0,0,0
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,135,135,0,0,0,0,100.0,0,0
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,135,134,0,0,1,0,99.26,0,1
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,135,135,0,0,0,0,100.0,0,0
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,135,127,7,0,1,0,94.07,7,1
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,135,130,0,4,1,0,96.3,4,1
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,135,107,17,0,11,0,79.26,17,11
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,135,111,0,24,0,0,82.22,24,0
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,135,135,0,0,0,0,100.0,0,0
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,135,132,0,0,0,3,97.78,3,0
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,135,135,0,0,0,0,100.0,0,0
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,135,135,0,0,0,0,100.0,0,0
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,135,135,0,0,0,0,100.0,0,0
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,135,26,0,0,0,109,19.26,109,0
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,135,26,0,0,0,109,19.26,109,0
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,135,26,0,0,0,109,19.26,109,0

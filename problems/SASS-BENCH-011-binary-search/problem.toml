@@ -1,0 +1,95 @@
+# Per [[ADR-0002]], [[ADR-0003]]: single source of truth for benchmark problem.
+
+[problem]
+id = "SASS-BENCH-011-binary-search"
+name = "Parallel binary search with data-dependent loop"
+description = "256 threads each binary-search a sorted shared-memory array for their target; exact-hit early exit makes loop trip count depend on the target"
+
+[datagen]
+seed = 42
+target = "data"
+n = 256
+output_fn = "binary_search"
+
+[[variants]]
+name = "dense"
+hit_rate = 0.8
+
+[[variants]]
+name = "sparse"
+hit_rate = 0.2
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "results"
+arg_idx = 1
+n = 256
+bits = 32
+
+[[extract.probes]]
+instr = 9
+reg = "R2"
+
+[[extract.probes]]
+instr = 26
+reg = "R2"
+
+[[extract.probes]]
+instr = 35
+reg = "R7"
+
+[[extract.probes]]
+instr = 38
+reg = "R5"
+
+[[extract.probes]]
+instr = 35
+reg = "R7"
+iteration = 2
+
+[[extract.probes]]
+instr = 38
+reg = "R5"
+iteration = 2
+
+[[extract.probes]]
+instr = 51
+reg = "R7"
+
+[launch]
+grid = [1, 1, 1]
+block = [256, 1, 1]
+shared_mem_bytes = 0  # Statically allocated (256 × 4 = 1024 bytes)
+
+[[inputs]]
+name = "data"
+type = "int32*"
+
+[[inputs]]
+name = "results"
+type = "int32*"
+
+[[inputs]]
+name = "n_sorted"
+type = "int32"
+value = 256
+
+[[inputs]]
+name = "n_targets"
+type = "int32"
+value = 256
+
+[expected_outputs.arrays.results]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["memory_hierarchy", "control_flow"]
+tags = ["shared_memory", "control_flow_divergence"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

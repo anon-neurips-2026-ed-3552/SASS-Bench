@@ -1,0 +1,107 @@
+# Per [[ADR-0002]], [[ADR-0003]]: single source of truth for benchmark problem.
+
+[problem]
+id = "SASS-BENCH-010-bitonic-sort"
+name = "Bitonic sort with key-value pairs in shared memory"
+description = "Sort 256 key-value pairs via bitonic merge network in shared memory with comparison-swap stages and BAR.SYNC barriers"
+
+[datagen]
+seed = 42
+target = "data"
+n = 256
+output_fn = "bitonic_sort"
+
+[[variants]]
+name = "uniform"
+min = 0
+max = 10000
+
+[[variants]]
+name = "signed"
+min = -5000
+max = 5000
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "keys_out"
+arg_idx = 1
+n = 256
+bits = 32
+
+[[extract.outputs]]
+name = "vals_out"
+arg_idx = 2
+n = 256
+bits = 32
+
+[[extract.probes]]
+instr = 8
+reg = "R6"
+
+[[extract.probes]]
+instr = 25
+reg = "R10"
+
+[[extract.probes]]
+instr = 99
+reg = "R9"
+
+[[extract.probes]]
+instr = 298
+reg = "R14"
+
+[[extract.probes]]
+instr = 565
+reg = "R20"
+
+[[extract.probes]]
+instr = 823
+reg = "R9"
+
+[[extract.probes]]
+instr = 825
+reg = "R11"
+
+[[extract.probes]]
+instr = 829
+reg = "R9"
+
+[launch]
+grid = [1, 1, 1]
+block = [256, 1, 1]
+shared_mem_bytes = 0  # Statically allocated (2 × 256 × 4 = 2048 bytes)
+
+[[inputs]]
+name = "data"
+type = "int32*"
+
+[[inputs]]
+name = "keys_out"
+type = "int32*"
+
+[[inputs]]
+name = "vals_out"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 256
+
+[expected_outputs.arrays.keys_out]
+type = "int32"
+
+[expected_outputs.arrays.vals_out]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["memory_hierarchy", "control_flow", "resource_pressure"]
+tags = ["shared_memory", "control_flow_divergence", "register_pressure"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

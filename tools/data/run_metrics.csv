@@ -1,0 +1,19 @@
+config_name,model,macro_key,condition,include_in_main,num_items,wall_clock_seconds,num_turns,total_tool_calls,total_tokens,tool_time_seconds,avg_latency_seconds,num_source_runs
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,135,35781.91,687,545,21038579,33.79,140.002878,7
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,135,30899.92,1216,1077,37900020,67.91,113.465053,2
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,135,20071.71,2440,2305,0,132.04,16.085529,1
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,135,7448.81,986,850,1264235,48.03,15.491217,2
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,134,69403.96,4519,4393,0,262.31,35.759305,2
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,135,23043.15,1666,1538,70246291,115.57,59.459516,5
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,127,109801.2,2472,2375,184771402,141.45,15.114026,7
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,130,106602.38,2246,2019,150379782,158.76,63.086421,6
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,107,134112.2,2266,2099,109965402,132.27,35.915365,5
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,111,112276.85,1497,1359,81356999,94.85,203.089776,2
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,135,37242.49,3210,3069,217149259,309.68,21.858339,3
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,132,47526.15,2295,2153,0,187.7,,2
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,135,5218.32,0,0,3153800,0.0,152.605313,1
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,135,504.69,0,0,2092345,0.0,14.701714,1
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,135,532.12,0,0,2130493,0.0,14.945327,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,26,7244.19,133,106,5285609,6.12,166.772211,4
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,26,6788.06,551,525,39276353,29.76,13.703666,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,26,1460.68,207,181,11999599,10.27,11.349268,1

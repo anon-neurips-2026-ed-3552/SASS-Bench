@@ -1,0 +1,85 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-034-rope-tiny"
+name = "Tiny RoPE over split-half channels"
+description = "A single warp applies rotary position embedding to 32 channel pairs stored in a split-half layout (all even channels, then all odd channels) using precomputed cos/sin coefficients. Correct answers require tracking realistic paired-channel rotation and layout-aware addressing."
+
+[datagen]
+seed = 42
+target = "input"
+n = 128
+output_fn = "rope_tiny"
+
+[[variants]]
+name = "smooth_angles"
+
+[[variants]]
+name = "offset_angles"
+
+[[variants]]
+name = "signed_mix"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 64
+bits = 32
+
+[[extract.probes]]
+instr = 10
+reg = "R6"
+
+[[extract.probes]]
+instr = 12
+reg = "R0"
+
+[[extract.probes]]
+instr = 16
+reg = "R11"
+
+[[extract.probes]]
+instr = 17
+reg = "R9"
+
+[[extract.probes]]
+instr = 20
+reg = "R11"
+
+[[extract.probes]]
+instr = 21
+reg = "R9"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "float*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 128
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["numeric_representation", "addressing_layout"]
+tags = ["mixed_precision", "shape_dependent_layout"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

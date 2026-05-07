@@ -1,0 +1,93 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-047-decode-cache-update-tiny"
+name = "Tiny decode cache update"
+description = "A single warp performs a decode-style paged KV-cache update: each lane resolves a token through a page table, maps it to a physical cache slot, transforms small key/value vectors, and writes the updated row back into the paged cache. Correct answers require following the address chain and the writeback values together."
+
+[datagen]
+seed = 42
+target = "input"
+n = 552
+output_fn = "decode_cache_update_tiny"
+
+[[variants]]
+name = "permuted"
+
+[[variants]]
+name = "page_reuse"
+
+[[variants]]
+name = "signed_mix"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 256
+bits = 32
+
+[[extract.probes]]
+instr = 7
+reg = "R4"
+
+[[extract.probes]]
+instr = 12
+reg = "R6"
+
+[[extract.probes]]
+instr = 23
+reg = "R4"
+
+[[extract.probes]]
+instr = 24
+reg = "R7"
+
+[[extract.probes]]
+instr = 25
+reg = "R9"
+
+[[extract.probes]]
+instr = 33
+reg = "R17"
+
+[[extract.probes]]
+instr = 41
+reg = "R7"
+
+[[extract.probes]]
+instr = 50
+reg = "R11"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 552
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["addressing_layout", "memory_hierarchy"]
+tags = ["indirect_addressing", "shape_dependent_layout"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

@@ -1,0 +1,97 @@
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <vector>
+
+#include <cuda_runtime.h>
+#include "../common_host.cuh"
+
+namespace {
+constexpr int kN = 64;
+constexpr float kLog2e = 1.4426950408889634f;
+
+__device__ __forceinline__ float sigmoid_approx(float x) {
+    float t = exp2f(-x * kLog2e);
+    return 1.0f / (1.0f + t);
+}
+
+__global__ void swiglu_tiny_kernel(const float *input, int *output, int n) {
+    int tid = static_cast<int>(threadIdx.x);
+    if (tid >= n) {
+        return;
+    }
+
+    float gate = input[tid];
+    float up = input[n + tid];
+    float sig = sigmoid_approx(gate);
+    float act = gate * sig;
+    float y = act * up;
+    output[tid] = __float2int_rn(y * 1024.0f);
+}
+}  // namespace
+
+int main(int argc, char **argv) {
+    if (argc < 2) {
+        std::fprintf(stderr, "Usage: %s <input.bin>\n", argv[0]);
+        return 1;
+    }
+
+    FILE *f = std::fopen(argv[1], "rb");
+    if (!f) {
+        std::fprintf(stderr, "Cannot open %s\n", argv[1]);
+        return 1;
+    }
+
+    std::fseek(f, 0, SEEK_END);
+    long fsize = std::ftell(f);
+    std::fseek(f, 0, SEEK_SET);
+    int n_values = static_cast<int>(fsize / sizeof(float)) - 1;
+    std::vector<float> h_input(n_values);
+    std::fread(h_input.data(), sizeof(float), n_values, f);
+    int n_check = 0;
+    std::fread(&n_check, sizeof(int), 1, f);
+    std::fclose(f);
+
+    if (n_values != kN * 2 || n_check != kN) {
+        std::fprintf(stderr, "Input shape mismatch: values=%d trailer=%d\n", n_values, n_check);
+        return 1;
+    }
+
+    std::vector<int> expected(kN);
+    for (int i = 0; i < kN; ++i) {
+        float gate = h_input[i];
+        float up = h_input[kN + i];
+        float sig = 1.0f / (1.0f + std::exp(-gate));
+        float y = gate * sig * up;
+        expected[i] = static_cast<int>(std::lrint(y * 1024.0f));
+    }
+
+    float *d_input = nullptr;
+    int *d_output = nullptr;
+    cudaMalloc(&d_input, h_input.size() * sizeof(float));
+    cudaMalloc(&d_output, expected.size() * sizeof(int));
+    cudaMemcpy(d_input, h_input.data(), h_input.size() * sizeof(float), cudaMemcpyHostToDevice);
+
+    swiglu_tiny_kernel<<<1, kN>>>(d_input, d_output, kN);
+    cudaDeviceSynchronize();
+
+    std::vector<int> h_output(kN);
+    cudaMemcpy(h_output.data(), d_output, h_output.size() * sizeof(int), cudaMemcpyDeviceToHost);
+    capture_output(h_output.data(), h_output.size() * sizeof(int));
+
+    bool ok = true;
+    for (int i = 0; i < kN; ++i) {
+        if (h_output[i] != expected[i]) {
+            ok = false;
+            std::fprintf(stderr, "Mismatch at %d: got %d expected %d\n", i, h_output[i], expected[i]);
+            break;
+        }
+    }
+
+    std::printf("%s\n", ok ? "PASS" : "FAIL");
+
+    cudaFree(d_input);
+    cudaFree(d_output);
+    return ok ? 0 : 1;
+}

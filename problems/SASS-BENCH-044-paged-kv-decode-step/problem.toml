@@ -1,0 +1,111 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-044-paged-kv-decode-step"
+name = "Tiny paged KV decode step"
+description = "A single warp performs a decode-style paged attention step across two streamed KV batches: each phase gathers paged key/value rows, updates an online max/denominator state, and carries a running context accumulation into the next phase. Correct answers require following paged addressing, online-softmax rescaling, and value accumulation together."
+
+[datagen]
+seed = 42
+target = "input"
+n = 332
+output_fn = "paged_kv_decode_step"
+
+[[variants]]
+name = "permuted"
+
+[[variants]]
+name = "reused_pages"
+
+[[variants]]
+name = "signed_mix"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 4
+bits = 32
+
+[[extract.probes]]
+instr = 22
+reg = "R18"
+iteration = 0
+
+[[extract.probes]]
+instr = 26
+reg = "R21"
+iteration = 0
+
+[[extract.probes]]
+instr = 47
+reg = "R27"
+iteration = 0
+
+[[extract.probes]]
+instr = 65
+reg = "R22"
+iteration = 0
+
+[[extract.probes]]
+instr = 22
+reg = "R18"
+iteration = 1
+
+[[extract.probes]]
+instr = 26
+reg = "R21"
+iteration = 1
+
+[[extract.probes]]
+instr = 65
+reg = "R22"
+iteration = 1
+
+[[extract.probes]]
+instr = 135
+reg = "R10"
+iteration = 1
+
+[[extract.probes]]
+instr = 158
+reg = "R7"
+warp = 0
+
+[[extract.probes]]
+instr = 207
+reg = "R5"
+warp = 0
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "float*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 332
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["addressing_layout", "parallel_coordination", "numeric_representation", "special_math"]
+tags = ["indirect_addressing", "shape_dependent_layout", "warp_primitives", "mixed_precision", "transcendentals"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

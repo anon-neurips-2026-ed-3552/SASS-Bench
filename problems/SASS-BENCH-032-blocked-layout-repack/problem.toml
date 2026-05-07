@@ -1,0 +1,85 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-032-blocked-layout-repack"
+name = "Blocked-layout repack reads"
+description = "A single warp reads from an 8x8 logical tile using both row-major coordinates and a software-defined 2x4 block-major remap. Correct answers require tracking realistic blocked-layout address transforms rather than only arithmetic on loaded values."
+
+[datagen]
+seed = 42
+target = "input"
+n = 64
+output_fn = "blocked_layout_repack"
+
+[[variants]]
+name = "coded_tile"
+
+[[variants]]
+name = "signed_tile"
+
+[[variants]]
+name = "block_emphasis"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 32
+bits = 32
+
+[[extract.probes]]
+instr = 14
+reg = "R3"
+
+[[extract.probes]]
+instr = 16
+reg = "R7"
+
+[[extract.probes]]
+instr = 19
+reg = "R2"
+
+[[extract.probes]]
+instr = 20
+reg = "R4"
+
+[[extract.probes]]
+instr = 23
+reg = "R9"
+
+[[extract.probes]]
+instr = 24
+reg = "R9"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 64
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["addressing_layout"]
+tags = ["indirect_addressing", "shape_dependent_layout"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

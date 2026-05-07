@@ -1,0 +1,53 @@
+[workspace]
+authors = ["SASS-Bench Authors <anon-neurips-2026-ed-3552@users.noreply.github.com>"]
+channels = ["conda-forge"]
+name = "sass-bench"
+platforms = ["linux-64", "osx-arm64"]
+version = "0.1.0"
+preview = ["pixi-build"]
+
+[package]
+name = "sass-bench"
+version = "0.1.0"
+
+[package.build]
+backend = { name = "pixi-build-python", version = "*" }
+
+[package.host-dependencies]
+hatchling = "*"
+
+[package.run-dependencies]
+python = ">=3.12,<3.13"
+openai = ">=1.0"
+
+[dependencies]
+sass-bench = { path = "." }
+cmake = ">=4.3.0,<5"
+pypdf = ">=6.10.1,<7"
+statsmodels = ">=0.14.6,<0.15"
+
+# CUDA / GPU build toolchain — Linux only (NVBit is Linux-only; macOS contributors
+# can still work on the manuscript / paper env without these).
+[target.linux-64.dependencies]
+cuda-toolkit = ">=13.2.0,<14"
+gcc = "13.*"
+gxx = "13.*"
+
+[feature.test.dependencies]
+pytest = ">=8.0"
+
+[feature.paper.dependencies]
+tectonic = "*"
+seaborn = "*"
+pandas = "*"
+
+[environments]
+default = { solve-group = "default" }
+test = { features = ["test"], solve-group = "default" }
+paper = { features = ["paper"], solve-group = "default" }
+
+[pypi-dependencies]
+uuid7 = ">=0.1.0, <0.2"
+claude-agent-sdk = ">=0.1.0"
+json-repair = ">=0.30"
+openai-codex-sdk = ">=0.1.11, <0.2"

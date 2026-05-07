@@ -1,0 +1,101 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-043-paged-online-softmax-tiny"
+name = "Tiny paged online softmax"
+description = "A single warp resolves paged key addresses, computes one score per lane from a shared query vector, performs warp-wide max and sum reductions, and outputs normalized probabilities. Correct answers require following both paged addressing and warp-level online-softmax style normalization."
+
+[datagen]
+seed = 42
+target = "input"
+n = 172
+output_fn = "paged_online_softmax_tiny"
+
+[[variants]]
+name = "permuted"
+
+[[variants]]
+name = "reused_pages"
+
+[[variants]]
+name = "signed_mix"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 32
+bits = 32
+
+[[extract.probes]]
+instr = 7
+reg = "R4"
+
+[[extract.probes]]
+instr = 11
+reg = "R6"
+
+[[extract.probes]]
+instr = 22
+reg = "R3"
+
+[[extract.probes]]
+instr = 26
+reg = "R0"
+
+[[extract.probes]]
+instr = 29
+reg = "R0"
+
+[[extract.probes]]
+instr = 40
+reg = "R7"
+
+[[extract.probes]]
+instr = 46
+reg = "R0"
+
+[[extract.probes]]
+instr = 57
+reg = "R7"
+
+[[extract.probes]]
+instr = 63
+reg = "R4"
+
+[[extract.probes]]
+instr = 73
+reg = "R7"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "float*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 172
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["addressing_layout", "parallel_coordination", "numeric_representation", "special_math"]
+tags = ["indirect_addressing", "shape_dependent_layout", "warp_primitives", "mixed_precision", "transcendentals"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

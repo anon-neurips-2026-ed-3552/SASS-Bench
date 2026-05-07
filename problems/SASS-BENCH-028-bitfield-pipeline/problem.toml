@@ -1,0 +1,85 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-028-bitfield-pipeline"
+name = "Bitfield extract-transform-repack"
+description = "Each lane unpacks four bitfields from a 32-bit word, sign-extends the signed fields, applies lane-dependent transforms, and repacks the result. Correct answers require tracking field boundaries, signedness, masking, and repacking."
+
+[datagen]
+seed = 42
+target = "input"
+n = 32
+output_fn = "bitfield_pipeline"
+
+[[variants]]
+name = "structured"
+
+[[variants]]
+name = "signed_edges"
+
+[[variants]]
+name = "xor_dense"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 32
+bits = 32
+
+[[extract.probes]]
+instr = 9
+reg = "R4"
+
+[[extract.probes]]
+instr = 13
+reg = "R6"
+
+[[extract.probes]]
+instr = 14
+reg = "R0"
+
+[[extract.probes]]
+instr = 23
+reg = "R9"
+
+[[extract.probes]]
+instr = 25
+reg = "R7"
+
+[[extract.probes]]
+instr = 28
+reg = "R7"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "uint32*"
+
+[[inputs]]
+name = "output"
+type = "uint32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 32
+
+[expected_outputs.arrays.output]
+type = "uint32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["numeric_representation"]
+tags = ["bit_manipulation"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

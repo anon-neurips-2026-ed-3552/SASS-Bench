@@ -1,0 +1,89 @@
+# Per [[ADR-0002]], [[ADR-0003]]: single source of truth for benchmark problem.
+
+[problem]
+id = "SASS-BENCH-002-block-reduce"
+name = "Block-level shared memory reduction"
+description = "Sum 256 integers via tree reduction in shared memory with BAR.SYNC barriers"
+
+[datagen]
+seed = 42
+target = "input"
+n = 256
+output_fn = "sum"
+
+[[variants]]
+name = "positive"
+min = 0
+max = 1000
+
+[[variants]]
+name = "signed"
+min = -1000
+max = 1000
+
+[[variants]]
+name = "small"
+min = -10
+max = 10
+
+[extract]
+target_warp = -1  # All 8 warps — needed for multi-warp coordination
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 1
+bits = 32
+
+[[extract.probes]]
+instr = 16
+reg = "R0"
+
+[[extract.probes]]
+instr = 25
+reg = "R4"
+
+[[extract.probes]]
+instr = 25
+reg = "R4"
+iteration = 3
+
+[[extract.probes]]
+instr = 25
+reg = "R4"
+iteration = 7
+
+[[extract.probes]]
+instr = 36
+reg = "R5"
+
+[launch]
+grid = [1, 1, 1]
+block = [256, 1, 1]
+shared_mem_bytes = 0  # Statically allocated (1024 bytes = 256 × int32)
+
+[[inputs]]
+name = "input"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 256
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["memory_hierarchy", "parallel_coordination"]
+tags = ["shared_memory", "multi_warp_coordination"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

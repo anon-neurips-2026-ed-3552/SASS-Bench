@@ -1,0 +1,114 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-049-cache-publish-consume-tiny"
+name = "Tiny cache publish-consume"
+description = "CTA 1 resolves paged token locations and publishes transformed KV rows into a shared global cache, then sets a ready flag. CTA 0 waits on the publication, consumes paged rows through a second token stream, and emits per-lane signatures. Correct answers require following both the publish protocol and the paged cache addressing."
+
+[datagen]
+seed = 42
+target = "input"
+n = 328
+output_fn = "cache_publish_consume_tiny"
+
+[[variants]]
+name = "permuted"
+
+[[variants]]
+name = "page_reuse"
+
+[[variants]]
+name = "signed_mix"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 3
+n = 32
+bits = 32
+
+[[extract.probes]]
+instr = 10
+reg = "R6"
+cta = 1
+
+[[extract.probes]]
+instr = 15
+reg = "R8"
+cta = 1
+
+[[extract.probes]]
+instr = 27
+reg = "R17"
+cta = 1
+
+[[extract.probes]]
+instr = 28
+reg = "R9"
+cta = 1
+
+[[extract.probes]]
+instr = 61
+reg = "R11"
+cta = 1
+
+[[extract.probes]]
+instr = 83
+reg = "R6"
+cta = 0
+
+[[extract.probes]]
+instr = 86
+reg = "R2"
+cta = 0
+
+[[extract.probes]]
+instr = 96
+reg = "R9"
+cta = 0
+
+[[extract.probes]]
+instr = 101
+reg = "R11"
+cta = 0
+
+[launch]
+grid = [2, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "int32*"
+
+[[inputs]]
+name = "cache"
+type = "int32*"
+
+[[inputs]]
+name = "ready"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 328
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["parallel_coordination", "memory_hierarchy", "addressing_layout"]
+tags = ["multi_cta", "global_memory_synchronization", "global_atomics", "indirect_addressing", "shape_dependent_layout"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

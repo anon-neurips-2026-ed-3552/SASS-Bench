@@ -1,0 +1,2084 @@
+{
+  "schema_version": 1,
+  "id": "SASS-BENCH-011-binary-search-sparse",
+  "kernel": {
+    "name": "binary_search(int const*, int*, int, int)",
+    "mangled": "_Z13binary_searchPKiPiii",
+    "sass_listing": [
+      {
+        "idx": 0,
+        "offset": 0,
+        "sass": "LDC R1, c[0x0][0x37c] ;",
+        "opcode": "LDC",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R1",
+            "width_bytes": 4,
+            "value": 1
+          },
+          {
+            "type": "CBANK",
+            "str": "c[0x0][0x37c]",
+            "width_bytes": 4,
+            "value": "c[0x0][0x37c]"
+          }
+        ],
+        "load": true,
+        "mem_space": "CONSTANT"
+      },
+      {
+        "idx": 1,
+        "offset": 16,
+        "sass": "S2R R9, SR_TID.X ;",
+        "opcode": "S2R",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R9",
+            "width_bytes": 4,
+            "value": 9
+          },
+          {
+            "type": "GENERIC",
+            "str": "SR_TID.X",
+            "width_bytes": 4
+          }
+        ]
+      },
+      {
+        "idx": 2,
+        "offset": 32,
+        "sass": "LDCU UR7, c[0x0][0x390] ;",
+        "opcode": "LDCU",
+        "operands": [
+          {
+            "type": "UREG",
+            "str": "UR7",
+            "width_bytes": 4,
+            "value": 7
+          },
+          {
+            "type": "CBANK",
+            "str": "c[0x0][0x390]",
+            "width_bytes": 4,
+            "value": "c[0x0][0x390]"
+          }
+        ]
+      },
+      {
+        "idx": 3,
+        "offset": 48,
+        "sass": "BSSY.RECONVERGENT B0, 0x100 ;",
+        "opcode": "BSSY",
+        "operands": [
+          {
+            "type": "IMM_UINT64",
+            "str": "B0",
+            "width_bytes": 8,
+            "value": 176
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0x100",
+            "width_bytes": 8,
+            "value": 256
+          }
+        ]
+      },
+      {
+        "idx": 4,
+        "offset": 64,
+        "sass": "LDCU.64 UR8, c[0x0][0x358] ;",
+        "opcode": "LDCU",
+        "operands": [
+          {
+            "type": "UREG",
+            "str": "UR8",
+            "width_bytes": 8,
+            "value": 8
+          },
+          {
+            "type": "CBANK",
+            "str": "c[0x0][0x358]",
+            "width_bytes": 8,
+            "value": "c[0x0][0x358]"
+          }
+        ]
+      },
+      {
+        "idx": 5,
+        "offset": 80,
+        "sass": "ISETP.GE.AND P0, PT, R9, UR7, PT ;",
+        "opcode": "ISETP",
+        "operands": [
+          {
+            "type": "PRED",
+            "str": "P0",
+            "width_bytes": 1,
+            "value": 0
+          },
+          {
+            "type": "PRED",
+            "str": "PT",
+            "width_bytes": 1,
+            "value": 7
+          },
+          {
+            "type": "REG",
+            "str": "R9",
+            "width_bytes": 4,
+            "value": 9
+          },
+          {
+            "type": "UREG",
+            "str": "UR7",
+            "width_bytes": 4,
+            "value": 7
+          },
+          {
+            "type": "PRED",
+            "str": "PT",
+            "width_bytes": 1,
+            "value": 7
+          }
+        ]
+      },
+      {
+        "idx": 6,
+        "offset": 96,
+        "sass": "@P0 BRA 0xf0 ;",
+        "opcode": "BRA",
+        "operands": [
+          {
+            "type": "IMM_UINT64",
+            "str": "0xf0",
+            "width_bytes": 8,
+            "value": 240
+          }
+        ],
+        "pred": {
+          "num": 0,
+          "neg": false,
+          "uniform": false
+        }
+      },
+      {
+        "idx": 7,
+        "offset": 112,
+        "sass": "LDC.64 R2, c[0x0][0x380] ;",
+        "opcode": "LDC",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R2",
+            "width_bytes": 8,
+            "value": 2
+          },
+          {
+            "type": "CBANK",
+            "str": "c[0x0][0x380]",
+            "width_bytes": 8,
+            "value": "c[0x0][0x380]"
+          }
+        ],
+        "load": true,
+        "mem_space": "CONSTANT"
+      },
+      {
+        "idx": 8,
+        "offset": 128,
+        "sass": "IMAD.WIDE.U32 R2, R9, 0x4, R2 ;",
+        "opcode": "IMAD",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R2",
+            "width_bytes": 4,
+            "value": 2
+          },
+          {
+            "type": "REG",
+            "str": "R9",
+            "width_bytes": 4,
+            "value": 9
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0x4",
+            "width_bytes": 8,
+            "value": 4
+          },
+          {
+            "type": "REG",
+            "str": "R2",
+            "width_bytes": 4,
+            "value": 2
+          }
+        ]
+      },
+      {
+        "idx": 9,
+        "offset": 144,
+        "sass": "LDG.E R2, desc[UR8][R2.64] ;",
+        "opcode": "LDG",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R2",
+            "width_bytes": 4,
+            "value": 2
+          },
+          {
+            "type": "MREF",
+            "str": "desc[UR8][R2.64]",
+            "width_bytes": 4
+          }
+        ],
+        "load": true,
+        "mem_space": "GLOBAL"
+      },
+      {
+        "idx": 10,
+        "offset": 160,
+        "sass": "S2UR UR5, SR_CgaCtaId ;",
+        "opcode": "S2UR",
+        "operands": [
+          {
+            "type": "UREG",
+            "str": "UR5",
+            "width_bytes": 4,
+            "value": 5
+          },
+          {
+            "type": "GENERIC",
+            "str": "SR_CgaCtaId",
+            "width_bytes": 4
+          }
+        ]
+      },
+      {
+        "idx": 11,
+        "offset": 176,
+        "sass": "UMOV UR4, 0x400 ;",
+        "opcode": "UMOV",
+        "operands": [
+          {
+            "type": "UREG",
+            "str": "UR4",
+            "width_bytes": 4,
+            "value": 4
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0x400",
+            "width_bytes": 8,
+            "value": 1024
+          }
+        ]
+      },
+      {
+        "idx": 12,
+        "offset": 192,
+        "sass": "ULEA UR4, UR5, UR4, 0x18 ;",
+        "opcode": "ULEA",
+        "operands": [
+          {
+            "type": "UREG",
+            "str": "UR4",
+            "width_bytes": 4,
+            "value": 4
+          },
+          {
+            "type": "UREG",
+            "str": "UR5",
+            "width_bytes": 4,
+            "value": 5
+          },
+          {
+            "type": "UREG",
+            "str": "UR4",
+            "width_bytes": 4,
+            "value": 4
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0x18",
+            "width_bytes": 8,
+            "value": 24
+          }
+        ]
+      },
+      {
+        "idx": 13,
+        "offset": 208,
+        "sass": "LEA R5, R9, UR4, 0x2 ;",
+        "opcode": "LEA",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R5",
+            "width_bytes": 4,
+            "value": 5
+          },
+          {
+            "type": "REG",
+            "str": "R9",
+            "width_bytes": 4,
+            "value": 9
+          },
+          {
+            "type": "UREG",
+            "str": "UR4",
+            "width_bytes": 4,
+            "value": 4
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0x2",
+            "width_bytes": 8,
+            "value": 2
+          }
+        ]
+      },
+      {
+        "idx": 14,
+        "offset": 224,
+        "sass": "STS [R5], R2 ;",
+        "opcode": "STS",
+        "operands": [
+          {
+            "type": "MREF",
+            "str": "[R5]",
+            "width_bytes": 4
+          },
+          {
+            "type": "REG",
+            "str": "R2",
+            "width_bytes": 4,
+            "value": 2
+          }
+        ],
+        "store": true,
+        "mem_space": "SHARED"
+      },
+      {
+        "idx": 15,
+        "offset": 240,
+        "sass": "BSYNC.RECONVERGENT B0 ;",
+        "opcode": "BSYNC",
+        "operands": [
+          {
+            "type": "IMM_UINT64",
+            "str": "B0",
+            "width_bytes": 8,
+            "value": 176
+          }
+        ]
+      },
+      {
+        "idx": 16,
+        "offset": 256,
+        "sass": "LDCU UR4, c[0x0][0x394] ;",
+        "opcode": "LDCU",
+        "operands": [
+          {
+            "type": "UREG",
+            "str": "UR4",
+            "width_bytes": 4,
+            "value": 4
+          },
+          {
+            "type": "CBANK",
+            "str": "c[0x0][0x394]",
+            "width_bytes": 4,
+            "value": "c[0x0][0x394]"
+          }
+        ]
+      },
+      {
+        "idx": 17,
+        "offset": 272,
+        "sass": "BAR.SYNC.DEFER_BLOCKING 0x0 ;",
+        "opcode": "BAR",
+        "operands": [
+          {
+            "type": "IMM_UINT64",
+            "str": "0x0",
+            "width_bytes": 8,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "idx": 18,
+        "offset": 288,
+        "sass": "ISETP.GE.AND P0, PT, R9, UR4, PT ;",
+        "opcode": "ISETP",
+        "operands": [
+          {
+            "type": "PRED",
+            "str": "P0",
+            "width_bytes": 1,
+            "value": 0
+          },
+          {
+            "type": "PRED",
+            "str": "PT",
+            "width_bytes": 1,
+            "value": 7
+          },
+          {
+            "type": "REG",
+            "str": "R9",
+            "width_bytes": 4,
+            "value": 9
+          },
+          {
+            "type": "UREG",
+            "str": "UR4",
+            "width_bytes": 4,
+            "value": 4
+          },
+          {
+            "type": "PRED",
+            "str": "PT",
+            "width_bytes": 1,
+            "value": 7
+          }
+        ]
+      },
+      {
+        "idx": 19,
+        "offset": 304,
+        "sass": "@P0 EXIT ;",
+        "opcode": "EXIT",
+        "operands": [],
+        "pred": {
+          "num": 0,
+          "neg": false,
+          "uniform": false
+        }
+      },
+      {
+        "idx": 20,
+        "offset": 320,
+        "sass": "LDC.64 R2, c[0x0][0x380] ;",
+        "opcode": "LDC",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R2",
+            "width_bytes": 8,
+            "value": 2
+          },
+          {
+            "type": "CBANK",
+            "str": "c[0x0][0x380]",
+            "width_bytes": 8,
+            "value": "c[0x0][0x380]"
+          }
+        ],
+        "load": true,
+        "mem_space": "CONSTANT"
+      },
+      {
+        "idx": 21,
+        "offset": 336,
+        "sass": "UISETP.GE.AND UP0, UPT, UR7, 0x1, UPT ;",
+        "opcode": "UISETP",
+        "operands": [
+          {
+            "type": "UPRED",
+            "str": "UP0",
+            "width_bytes": 1,
+            "value": 0
+          },
+          {
+            "type": "UPRED",
+            "str": "UPT",
+            "width_bytes": 1,
+            "value": 7
+          },
+          {
+            "type": "UREG",
+            "str": "UR7",
+            "width_bytes": 4,
+            "value": 7
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0x1",
+            "width_bytes": 8,
+            "value": 1
+          },
+          {
+            "type": "UPRED",
+            "str": "UPT",
+            "width_bytes": 1,
+            "value": 7
+          }
+        ]
+      },
+      {
+        "idx": 22,
+        "offset": 352,
+        "sass": "IADD R5, R9, UR7 ;",
+        "opcode": "IADD",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R5",
+            "width_bytes": 4,
+            "value": 5
+          },
+          {
+            "type": "REG",
+            "str": "R9",
+            "width_bytes": 4,
+            "value": 9
+          },
+          {
+            "type": "UREG",
+            "str": "UR7",
+            "width_bytes": 4,
+            "value": 7
+          }
+        ]
+      },
+      {
+        "idx": 23,
+        "offset": 368,
+        "sass": "MOV R7, 0xffffffff ;",
+        "opcode": "MOV",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R7",
+            "width_bytes": 4,
+            "value": 7
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0xffffffff",
+            "width_bytes": 8,
+            "value": 4294967295
+          }
+        ]
+      },
+      {
+        "idx": 24,
+        "offset": 384,
+        "sass": "IMAD.WIDE R2, R5, 0x4, R2 ;",
+        "opcode": "IMAD",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R2",
+            "width_bytes": 4,
+            "value": 2
+          },
+          {
+            "type": "REG",
+            "str": "R5",
+            "width_bytes": 4,
+            "value": 5
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0x4",
+            "width_bytes": 8,
+            "value": 4
+          },
+          {
+            "type": "REG",
+            "str": "R2",
+            "width_bytes": 4,
+            "value": 2
+          }
+        ]
+      },
+      {
+        "idx": 25,
+        "offset": 400,
+        "sass": "BRA.U !UP0, 0x310 ;",
+        "opcode": "BRA",
+        "operands": [
+          {
+            "type": "UPRED",
+            "str": "!UP0",
+            "width_bytes": 1,
+            "value": 0
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0x310",
+            "width_bytes": 8,
+            "value": 784
+          }
+        ]
+      },
+      {
+        "idx": 26,
+        "offset": 416,
+        "sass": "LDG.E R2, desc[UR8][R2.64] ;",
+        "opcode": "LDG",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R2",
+            "width_bytes": 4,
+            "value": 2
+          },
+          {
+            "type": "MREF",
+            "str": "desc[UR8][R2.64]",
+            "width_bytes": 4
+          }
+        ],
+        "load": true,
+        "mem_space": "GLOBAL"
+      },
+      {
+        "idx": 27,
+        "offset": 432,
+        "sass": "S2UR UR5, SR_CgaCtaId ;",
+        "opcode": "S2UR",
+        "operands": [
+          {
+            "type": "UREG",
+            "str": "UR5",
+            "width_bytes": 4,
+            "value": 5
+          },
+          {
+            "type": "GENERIC",
+            "str": "SR_CgaCtaId",
+            "width_bytes": 4
+          }
+        ]
+      },
+      {
+        "idx": 28,
+        "offset": 448,
+        "sass": "UIADD3 UR6, UPT, UPT, UR7, -0x1, URZ ;",
+        "opcode": "UIADD3",
+        "operands": [
+          {
+            "type": "UREG",
+            "str": "UR6",
+            "width_bytes": 4,
+            "value": 6
+          },
+          {
+            "type": "UPRED",
+            "str": "UPT",
+            "width_bytes": 1,
+            "value": 7
+          },
+          {
+            "type": "UPRED",
+            "str": "UPT",
+            "width_bytes": 1,
+            "value": 7
+          },
+          {
+            "type": "UREG",
+            "str": "UR7",
+            "width_bytes": 4,
+            "value": 7
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "-0x1",
+            "width_bytes": 8,
+            "value": 18446744073709551615
+          },
+          {
+            "type": "UREG",
+            "str": "URZ",
+            "width_bytes": 4,
+            "value": 63
+          }
+        ]
+      },
+      {
+        "idx": 29,
+        "offset": 464,
+        "sass": "HFMA2 R4, -RZ, RZ, 0, 0 ;",
+        "opcode": "HFMA2",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R4",
+            "width_bytes": 4,
+            "value": 4
+          },
+          {
+            "type": "REG",
+            "str": "-RZ",
+            "width_bytes": 4,
+            "value": 255
+          },
+          {
+            "type": "REG",
+            "str": "RZ",
+            "width_bytes": 4,
+            "value": 255
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0",
+            "width_bytes": 8,
+            "value": 0
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0",
+            "width_bytes": 8,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "idx": 30,
+        "offset": 480,
+        "sass": "BSSY.RECONVERGENT B0, 0x310 ;",
+        "opcode": "BSSY",
+        "operands": [
+          {
+            "type": "IMM_UINT64",
+            "str": "B0",
+            "width_bytes": 8,
+            "value": 176
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0x310",
+            "width_bytes": 8,
+            "value": 784
+          }
+        ]
+      },
+      {
+        "idx": 31,
+        "offset": 496,
+        "sass": "UMOV UR4, 0x400 ;",
+        "opcode": "UMOV",
+        "operands": [
+          {
+            "type": "UREG",
+            "str": "UR4",
+            "width_bytes": 4,
+            "value": 4
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0x400",
+            "width_bytes": 8,
+            "value": 1024
+          }
+        ]
+      },
+      {
+        "idx": 32,
+        "offset": 512,
+        "sass": "MOV R0, UR6 ;",
+        "opcode": "MOV",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R0",
+            "width_bytes": 4,
+            "value": 0
+          },
+          {
+            "type": "UREG",
+            "str": "UR6",
+            "width_bytes": 4,
+            "value": 6
+          }
+        ]
+      },
+      {
+        "idx": 33,
+        "offset": 528,
+        "sass": "ULEA UR4, UR5, UR4, 0x18 ;",
+        "opcode": "ULEA",
+        "operands": [
+          {
+            "type": "UREG",
+            "str": "UR4",
+            "width_bytes": 4,
+            "value": 4
+          },
+          {
+            "type": "UREG",
+            "str": "UR5",
+            "width_bytes": 4,
+            "value": 5
+          },
+          {
+            "type": "UREG",
+            "str": "UR4",
+            "width_bytes": 4,
+            "value": 4
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0x18",
+            "width_bytes": 8,
+            "value": 24
+          }
+        ]
+      },
+      {
+        "idx": 34,
+        "offset": 544,
+        "sass": "MOV R3, R0 ;",
+        "opcode": "MOV",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R3",
+            "width_bytes": 4,
+            "value": 3
+          },
+          {
+            "type": "REG",
+            "str": "R0",
+            "width_bytes": 4,
+            "value": 0
+          }
+        ]
+      },
+      {
+        "idx": 35,
+        "offset": 560,
+        "sass": "IADD R7, R4, R3 ;",
+        "opcode": "IADD",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R7",
+            "width_bytes": 4,
+            "value": 7
+          },
+          {
+            "type": "REG",
+            "str": "R4",
+            "width_bytes": 4,
+            "value": 4
+          },
+          {
+            "type": "REG",
+            "str": "R3",
+            "width_bytes": 4,
+            "value": 3
+          }
+        ]
+      },
+      {
+        "idx": 36,
+        "offset": 576,
+        "sass": "SHF.R.U32.HI R7, RZ, 0x1, R7 ;",
+        "opcode": "SHF",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R7",
+            "width_bytes": 4,
+            "value": 7
+          },
+          {
+            "type": "REG",
+            "str": "RZ",
+            "width_bytes": 4,
+            "value": 255
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0x1",
+            "width_bytes": 8,
+            "value": 1
+          },
+          {
+            "type": "REG",
+            "str": "R7",
+            "width_bytes": 4,
+            "value": 7
+          }
+        ]
+      },
+      {
+        "idx": 37,
+        "offset": 592,
+        "sass": "LEA R0, R7, UR4, 0x2 ;",
+        "opcode": "LEA",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R0",
+            "width_bytes": 4,
+            "value": 0
+          },
+          {
+            "type": "REG",
+            "str": "R7",
+            "width_bytes": 4,
+            "value": 7
+          },
+          {
+            "type": "UREG",
+            "str": "UR4",
+            "width_bytes": 4,
+            "value": 4
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0x2",
+            "width_bytes": 8,
+            "value": 2
+          }
+        ]
+      },
+      {
+        "idx": 38,
+        "offset": 608,
+        "sass": "LDS R5, [R0] ;",
+        "opcode": "LDS",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R5",
+            "width_bytes": 4,
+            "value": 5
+          },
+          {
+            "type": "MREF",
+            "str": "[R0]",
+            "width_bytes": 4
+          }
+        ],
+        "load": true,
+        "mem_space": "SHARED"
+      },
+      {
+        "idx": 39,
+        "offset": 624,
+        "sass": "ISETP.NE.U32.AND P0, PT, R5, R2, PT ;",
+        "opcode": "ISETP",
+        "operands": [
+          {
+            "type": "PRED",
+            "str": "P0",
+            "width_bytes": 1,
+            "value": 0
+          },
+          {
+            "type": "PRED",
+            "str": "PT",
+            "width_bytes": 1,
+            "value": 7
+          },
+          {
+            "type": "REG",
+            "str": "R5",
+            "width_bytes": 4,
+            "value": 5
+          },
+          {
+            "type": "REG",
+            "str": "R2",
+            "width_bytes": 4,
+            "value": 2
+          },
+          {
+            "type": "PRED",
+            "str": "PT",
+            "width_bytes": 1,
+            "value": 7
+          }
+        ]
+      },
+      {
+        "idx": 40,
+        "offset": 640,
+        "sass": "@!P0 BRA 0x300 ;",
+        "opcode": "BRA",
+        "operands": [
+          {
+            "type": "IMM_UINT64",
+            "str": "0x300",
+            "width_bytes": 8,
+            "value": 768
+          }
+        ],
+        "pred": {
+          "num": 0,
+          "neg": true,
+          "uniform": false
+        }
+      },
+      {
+        "idx": 41,
+        "offset": 656,
+        "sass": "ISETP.GE.AND P0, PT, R5, R2, PT ;",
+        "opcode": "ISETP",
+        "operands": [
+          {
+            "type": "PRED",
+            "str": "P0",
+            "width_bytes": 1,
+            "value": 0
+          },
+          {
+            "type": "PRED",
+            "str": "PT",
+            "width_bytes": 1,
+            "value": 7
+          },
+          {
+            "type": "REG",
+            "str": "R5",
+            "width_bytes": 4,
+            "value": 5
+          },
+          {
+            "type": "REG",
+            "str": "R2",
+            "width_bytes": 4,
+            "value": 2
+          },
+          {
+            "type": "PRED",
+            "str": "PT",
+            "width_bytes": 1,
+            "value": 7
+          }
+        ]
+      },
+      {
+        "idx": 42,
+        "offset": 672,
+        "sass": "@!P0 IADD R4, R7.reuse, 0x1 ;",
+        "opcode": "IADD",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R4",
+            "width_bytes": 4,
+            "value": 4
+          },
+          {
+            "type": "REG",
+            "str": "R7.reuse",
+            "width_bytes": 4,
+            "value": 7
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0x1",
+            "width_bytes": 8,
+            "value": 1
+          }
+        ],
+        "pred": {
+          "num": 0,
+          "neg": true,
+          "uniform": false
+        }
+      },
+      {
+        "idx": 43,
+        "offset": 688,
+        "sass": "@P0 IADD R3, R7, -0x1 ;",
+        "opcode": "IADD",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R3",
+            "width_bytes": 4,
+            "value": 3
+          },
+          {
+            "type": "REG",
+            "str": "R7",
+            "width_bytes": 4,
+            "value": 7
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "-0x1",
+            "width_bytes": 8,
+            "value": 18446744073709551615
+          }
+        ],
+        "pred": {
+          "num": 0,
+          "neg": false,
+          "uniform": false
+        }
+      },
+      {
+        "idx": 44,
+        "offset": 704,
+        "sass": "ISETP.GT.AND P0, PT, R4, R3.reuse, PT ;",
+        "opcode": "ISETP",
+        "operands": [
+          {
+            "type": "PRED",
+            "str": "P0",
+            "width_bytes": 1,
+            "value": 0
+          },
+          {
+            "type": "PRED",
+            "str": "PT",
+            "width_bytes": 1,
+            "value": 7
+          },
+          {
+            "type": "REG",
+            "str": "R4",
+            "width_bytes": 4,
+            "value": 4
+          },
+          {
+            "type": "REG",
+            "str": "R3.reuse",
+            "width_bytes": 4,
+            "value": 3
+          },
+          {
+            "type": "PRED",
+            "str": "PT",
+            "width_bytes": 1,
+            "value": 7
+          }
+        ]
+      },
+      {
+        "idx": 45,
+        "offset": 720,
+        "sass": "MOV R0, R3 ;",
+        "opcode": "MOV",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R0",
+            "width_bytes": 4,
+            "value": 0
+          },
+          {
+            "type": "REG",
+            "str": "R3",
+            "width_bytes": 4,
+            "value": 3
+          }
+        ]
+      },
+      {
+        "idx": 46,
+        "offset": 736,
+        "sass": "@!P0 BRA 0x220 ;",
+        "opcode": "BRA",
+        "operands": [
+          {
+            "type": "IMM_UINT64",
+            "str": "0x220",
+            "width_bytes": 8,
+            "value": 544
+          }
+        ],
+        "pred": {
+          "num": 0,
+          "neg": true,
+          "uniform": false
+        }
+      },
+      {
+        "idx": 47,
+        "offset": 752,
+        "sass": "MOV R7, 0xffffffff ;",
+        "opcode": "MOV",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R7",
+            "width_bytes": 4,
+            "value": 7
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0xffffffff",
+            "width_bytes": 8,
+            "value": 4294967295
+          }
+        ]
+      },
+      {
+        "idx": 48,
+        "offset": 768,
+        "sass": "BSYNC.RECONVERGENT B0 ;",
+        "opcode": "BSYNC",
+        "operands": [
+          {
+            "type": "IMM_UINT64",
+            "str": "B0",
+            "width_bytes": 8,
+            "value": 176
+          }
+        ]
+      },
+      {
+        "idx": 49,
+        "offset": 784,
+        "sass": "LDC.64 R2, c[0x0][0x388] ;",
+        "opcode": "LDC",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R2",
+            "width_bytes": 8,
+            "value": 2
+          },
+          {
+            "type": "CBANK",
+            "str": "c[0x0][0x388]",
+            "width_bytes": 8,
+            "value": "c[0x0][0x388]"
+          }
+        ],
+        "load": true,
+        "mem_space": "CONSTANT"
+      },
+      {
+        "idx": 50,
+        "offset": 800,
+        "sass": "IMAD.WIDE.U32 R2, R9, 0x4, R2 ;",
+        "opcode": "IMAD",
+        "operands": [
+          {
+            "type": "REG",
+            "str": "R2",
+            "width_bytes": 4,
+            "value": 2
+          },
+          {
+            "type": "REG",
+            "str": "R9",
+            "width_bytes": 4,
+            "value": 9
+          },
+          {
+            "type": "IMM_UINT64",
+            "str": "0x4",
+            "width_bytes": 8,
+            "value": 4
+          },
+          {
+            "type": "REG",
+            "str": "R2",
+            "width_bytes": 4,
+            "value": 2
+          }
+        ]
+      },
+      {
+        "idx": 51,
+        "offset": 816,
+        "sass": "STG.E desc[UR8][R2.64], R7 ;",
+        "opcode": "STG",
+        "operands": [
+          {
+            "type": "MREF",
+            "str": "desc[UR8][R2.64]",
+            "width_bytes": 4
+          },
+          {
+            "type": "REG",
+            "str": "R7",
+            "width_bytes": 4,
+            "value": 7
+          }
+        ],
+        "store": true,
+        "mem_space": "GLOBAL"
+      },
+      {
+        "idx": 52,
+        "offset": 832,
+        "sass": "EXIT ;",
+        "opcode": "EXIT",
+        "operands": []
+      },
+      {
+        "idx": 53,
+        "offset": 848,
+        "sass": "BRA 0x350;",
+        "opcode": "BRA",
+        "operands": [
+          {
+            "type": "IMM_UINT64",
+            "str": "0x350",
+            "width_bytes": 8,
+            "value": 848
+          }
+        ]
+      },
+      {
+        "idx": 54,
+        "offset": 864,
+        "sass": "NOP;",
+        "opcode": "NOP",
+        "operands": []
+      },
+      {
+        "idx": 55,
+        "offset": 880,
+        "sass": "NOP;",
+        "opcode": "NOP",
+        "operands": []
+      },
+      {
+        "idx": 56,
+        "offset": 896,
+        "sass": "NOP;",
+        "opcode": "NOP",
+        "operands": []
+      },
+      {
+        "idx": 57,
+        "offset": 912,
+        "sass": "NOP;",
+        "opcode": "NOP",
+        "operands": []
+      },
+      {
+        "idx": 58,
+        "offset": 928,
+        "sass": "NOP;",
+        "opcode": "NOP",
+        "operands": []
+      },
+      {
+        "idx": 59,
+        "offset": 944,
+        "sass": "NOP;",
+        "opcode": "NOP",
+        "operands": []
+      },
+      {
+        "idx": 60,
+        "offset": 960,
+        "sass": "NOP;",
+        "opcode": "NOP",
+        "operands": []
+      },
+      {
+        "idx": 61,
+        "offset": 976,
+        "sass": "NOP;",
+        "opcode": "NOP",
+        "operands": []
+      },
+      {
+        "idx": 62,
+        "offset": 992,
+        "sass": "NOP;",
+        "opcode": "NOP",
+        "operands": []
+      },
+      {
+        "idx": 63,
+        "offset": 1008,
+        "sass": "NOP;",
+        "opcode": "NOP",
+        "operands": []
+      }
+    ],
+    "num_registers": 16,
+    "sm_arch": "sm_120"
+  },
+  "launch_config": {
+    "grid": [
+      1,
+      1,
+      1
+    ],
+    "block": [
+      256,
+      1,
+      1
+    ],
+    "shared_mem_bytes": 0
+  },
+  "inputs": {
+    "arguments": [
+      {
+        "name": "data",
+        "type": "int32*",
+        "data": [
+          9,
+          53,
+          106,
+          117,
+          188,
+          241,
+          319,
+          344,
+          409,
+          434,
+          488,
+          514,
+          520,
+          525,
+          711,
+          750,
+          771,
+          828,
+          887,
+          916,
+          949,
+          964,
+          993,
+          1040,
+          1049,
+          1084,
+          1104,
+          1133,
+          1139,
+          1160,
+          1163,
+          1169,
+          1235,
+          1290,
+          1291,
+          1307,
+          1403,
+          1424,
+          1489,
+          1519,
+          1528,
+          1535,
+          1545,
+          1584,
+          1588,
+          1604,
+          1612,
+          1654,
+          1674,
+          1679,
+          1743,
+          1790,
+          1796,
+          1824,
+          1827,
+          1832,
+          1876,
+          1982,
+          2045,
+          2060,
+          2103,
+          2167,
+          2266,
+          2286,
+          2287,
+          2296,
+          2340,
+          2504,
+          2547,
+          2591,
+          2615,
+          2621,
+          2646,
+          2664,
+          2677,
+          2705,
+          2724,
+          2803,
+          2927,
+          3006,
+          3116,
+          3119,
+          3139,
+          3150,
+          3257,
+          3258,
+          3295,
+          3432,
+          3456,
+          3470,
+          3483,
+          3502,
+          3510,
+          3527,
+          3582,
+          3593,
+          3598,
+          3608,
+          3611,
+          3657,
+          3681,
+          3733,
+          3750,
+          3752,
+          3770,
+          3811,
+          3814,
+          3872,
+          3899,
+          3923,
+          3946,
+          3981,
+          4010,
+          4012,
+          4040,
+          4061,
+          4073,
+          4092,
+          4119,
+          4304,
+          4315,
+          4333,
+          4339,
+          4342,
+          4371,
+          4374,
+          4386,
+          4422,
+          4506,
+          4552,
+          4554,
+          4557,
+          4562,
+          4563,
+          4741,
+          4803,
+          4808,
+          4889,
+          5038,
+          5107,
+          5155,
+          5168,
+          5310,
+          5313,
+          5413,
+          5514,
+          5539,
+          5559,
+          5573,
+          5574,
+          5635,
+          5804,
+          5820,
+          5881,
+          5925,
+          5930,
+          5947,
+          5977,
+          6065,
+          6118,
+          6126,
+          6201,
+          6216,
+          6224,
+          6227,
+          6252,
+          6304,
+          6482,
+          6537,
+          6543,
+          6570,
+          6572,
+          6596,
+          6658,
+          6669,
+          6735,
+          6873,
+          6912,
+          6916,
+          6924,
+          6932,
+          6939,
+          7019,
+          7062,
+          7123,
+          7177,
+          7260,
+          7350,
+          7359,
+          7397,
+          7428,
+          7433,
+          7517,
+          7527,
+          7573,
+          7579,
+          7651,
+          7668,
+          7744,
+          7749,
+          7787,
+          7886,
+          7953,
+          7956,
+          7962,
+          8005,
+          8085,
+          8179,
+          8201,
+          8279,
+          8317,
+          8348,
+          8423,
+          8479,
+          8645,
+          8669,
+          8689,
+          8727,
+          8751,
+          8785,
+          8786,
+          8797,
+          8830,
+          8834,
+          8835,
+          8837,
+          8856,
+          8928,
+          8935,
+          9007,
+          9016,
+          9044,
+          9064,
+          9075,
+          9125,
+          9195,
+          9197,
+          9292,
+          9295,
+          9355,
+          9440,
+          9459,
+          9560,
+          9577,
+          9638,
+          9641,
+          9654,
+          9674,
+          9763,
+          9771,
+          9813,
+          9863,
+          9891,
+          9938,
+          9977,
+          9980,
+          2697,
+          6396,
+          7454,
+          9105,
+          7973,
+          5804,
+          958,
+          8883,
+          6126,
+          9638,
+          8701,
+          1535,
+          1122,
+          3853,
+          9333,
+          9740,
+          1535,
+          9562,
+          5183,
+          3346,
+          5147,
+          6484,
+          5881,
+          1188,
+          1790,
+          3923,
+          2170,
+          1127,
+          6054,
+          7179,
+          4956,
+          8666,
+          5881,
+          1697,
+          2200,
+          1753,
+          2546,
+          9909,
+          5617,
+          4325,
+          4114,
+          832,
+          8689,
+          722,
+          2340,
+          4291,
+          8856,
+          7007,
+          1232,
+          2442,
+          6049,
+          2426,
+          685,
+          653,
+          3441,
+          1684,
+          9173,
+          2532,
+          3878,
+          2900,
+          406,
+          6570,
+          6745,
+          4065,
+          1771,
+          634,
+          3644,
+          9195,
+          3728,
+          3164,
+          4564,
+          4573,
+          8346,
+          5425,
+          1889,
+          4279,
+          4803,
+          8830,
+          5139,
+          8379,
+          3608,
+          7144,
+          3681,
+          1146,
+          5409,
+          2041,
+          4920,
+          6691,
+          4844,
+          3143,
+          6211,
+          2851,
+          4930,
+          6,
+          3443,
+          9502,
+          5279,
+          7244,
+          8375,
+          2780,
+          4649,
+          5491,
+          4315,
+          3680,
+          2414,
+          4374,
+          1193,
+          9431,
+          7651,
+          3997,
+          106,
+          1746,
+          3585,
+          9292,
+          4422,
+          1988,
+          7612,
+          9157,
+          7251,
+          8270,
+          8976,
+          2607,
+          7777,
+          4050,
+          4543,
+          8540,
+          3919,
+          1269,
+          3841,
+          5238,
+          1320,
+          4119,
+          2503,
+          1052,
+          5421,
+          6812,
+          8669,
+          9569,
+          320,
+          9432,
+          96,
+          4892,
+          6865,
+          8947,
+          3613,
+          4471,
+          475,
+          6624,
+          7657,
+          441,
+          9697,
+          444,
+          8785,
+          9197,
+          4563,
+          3467,
+          5529,
+          6211,
+          6906,
+          1341,
+          853,
+          5733,
+          1124,
+          659,
+          4051,
+          488,
+          3908,
+          2045,
+          3571,
+          4198,
+          2749,
+          2683,
+          1771,
+          5111,
+          6149,
+          3249,
+          4371,
+          5925,
+          9837,
+          9272,
+          5688,
+          6071,
+          6669,
+          8669,
+          1729,
+          5934,
+          7532,
+          7135,
+          5038,
+          8817,
+          7616,
+          9707,
+          4022,
+          1419,
+          7385,
+          7613,
+          6209,
+          8098,
+          2979,
+          5813,
+          5576,
+          9767,
+          4526,
+          8464,
+          1402,
+          8004,
+          3937,
+          8041,
+          282,
+          4012,
+          3986,
+          9528,
+          9068,
+          6971,
+          9017,
+          7434,
+          4118,
+          3155,
+          8779,
+          3033,
+          9674,
+          9659,
+          8595,
+          1647,
+          4853,
+          2939,
+          2073,
+          893,
+          2068,
+          8042,
+          319,
+          7690,
+          5582,
+          1104,
+          7827,
+          1290,
+          1213,
+          878,
+          5930,
+          4422,
+          8479,
+          3697,
+          6232,
+          7253,
+          9642,
+          5003,
+          986,
+          1625,
+          3404,
+          4335,
+          2573,
+          9043,
+          53,
+          9729,
+          534,
+          4632
+        ]
+      },
+      {
+        "name": "results",
+        "type": "int32*"
+      },
+      {
+        "name": "n_sorted",
+        "type": "int32",
+        "value": 256
+      },
+      {
+        "name": "n_targets",
+        "type": "int32",
+        "value": 256
+      }
+    ]
+  },
+  "checkpoints": [
+    {
+      "checkpoint_id": "after-i9-R2",
+      "description": "R2 after instruction 9: LDG.E R2, desc[UR8][R2.64] ;",
+      "location": {
+        "instr_idx": 9,
+        "point": "after",
+        "cta": 0,
+        "warp": 0
+      },
+      "queries": [
+        {
+          "reg": "R2"
+        }
+      ]
+    },
+    {
+      "checkpoint_id": "after-i26-R2",
+      "description": "R2 after instruction 26: LDG.E R2, desc[UR8][R2.64] ;",
+      "location": {
+        "instr_idx": 26,
+        "point": "after",
+        "cta": 0,
+        "warp": 0
+      },
+      "queries": [
+        {
+          "reg": "R2"
+        }
+      ]
+    },
+    {
+      "checkpoint_id": "after-i35-R7",
+      "description": "R7 after instruction 35: IADD R7, R4, R3 ;",
+      "location": {
+        "instr_idx": 35,
+        "point": "after",
+        "cta": 0,
+        "warp": 0
+      },
+      "queries": [
+        {
+          "reg": "R7"
+        }
+      ]
+    },
+    {
+      "checkpoint_id": "after-i38-R5",
+      "description": "R5 after instruction 38: LDS R5, [R0] ;",
+      "location": {
+        "instr_idx": 38,
+        "point": "after",
+        "cta": 0,
+        "warp": 0
+      },
+      "queries": [
+        {
+          "reg": "R5"
+        }
+      ]
+    },
+    {
+      "checkpoint_id": "after-i35-R7#2",
+      "description": "R7 after instruction 35: IADD R7, R4, R3 ;",
+      "location": {
+        "instr_idx": 35,
+        "point": "after",
+        "cta": 0,
+        "warp": 0,
+        "iteration": 2
+      },
+      "queries": [
+        {
+          "reg": "R7"
+        }
+      ]
+    },
+    {
+      "checkpoint_id": "after-i38-R5#2",
+      "description": "R5 after instruction 38: LDS R5, [R0] ;",
+      "location": {
+        "instr_idx": 38,
+        "point": "after",
+        "cta": 0,
+        "warp": 0,
+        "iteration": 2
+      },
+      "queries": [
+        {
+          "reg": "R5"
+        }
+      ]
+    },
+    {
+      "checkpoint_id": "after-i51-R7",
+      "description": "R7 after instruction 51: STG.E desc[UR8][R2.64], R7 ;",
+      "location": {
+        "instr_idx": 51,
+        "point": "after",
+        "cta": 0,
+        "warp": 0
+      },
+      "queries": [
+        {
+          "reg": "R7"
+        }
+      ]
+    }
+  ],
+  "expected_outputs": {
+    "arrays": {
+      "results": {
+        "type": "int32"
+      }
+    }
+  },
+  "metadata": {
+    "source_language": "CUDA C++",
+    "primary_dimensions": [
+      "memory_hierarchy",
+      "control_flow"
+    ],
+    "tags": [
+      "shared_memory",
+      "control_flow_divergence"
+    ],
+    "sm_arch": "sm_120",
+    "nvbit_version": "1.7.7.3",
+    "driver_version": "590.48",
+    "cuda_toolkit_version": "13.2"
+  }
+}

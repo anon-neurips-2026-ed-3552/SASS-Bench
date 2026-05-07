@@ -1,0 +1,145 @@
+config_name,model,macro_key,condition,include_in_main,dimension,mean_score,num_problems
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,addressing_layout,0.759186,14
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,asynchronous_pipeline,0.85,4
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,control_flow,0.96183,10
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,memory_hierarchy,0.849424,25
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,numeric_representation,0.802668,22
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,parallel_coordination,0.848407,27
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,resource_pressure,0.978571,7
+gpt-5.5,GPT-5.5,GPTFive,llm-with-python,True,special_math,0.618122,9
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,addressing_layout,0.70475,14
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,asynchronous_pipeline,0.85,4
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,control_flow,0.99733,10
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,memory_hierarchy,0.798528,25
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,numeric_representation,0.644064,22
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,parallel_coordination,0.81523,27
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,resource_pressure,0.907143,7
+gpt-5.4,GPT-5.4,GPTFour,llm-with-python,True,special_math,0.512178,9
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,addressing_layout,0.766486,14
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,asynchronous_pipeline,0.890625,4
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,control_flow,0.90897,10
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,memory_hierarchy,0.83806,25
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,numeric_representation,0.639486,22
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,parallel_coordination,0.783096,27
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,resource_pressure,0.9364,7
+claude-opus-4.6,Claude Opus 4.6,OpusSix,llm-with-python,True,special_math,0.536233,9
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,addressing_layout,0.740764,14
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,asynchronous_pipeline,0.804025,4
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,control_flow,0.8793,10
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,memory_hierarchy,0.782596,25
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,numeric_representation,0.591864,22
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,parallel_coordination,0.773578,27
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,resource_pressure,0.971829,7
+claude-opus-4.7,Claude Opus 4.7,OpusSeven,llm-with-python,True,special_math,0.436489,9
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,addressing_layout,0.669007,14
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,asynchronous_pipeline,0.884375,4
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,control_flow,0.93493,10
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,memory_hierarchy,0.776988,25
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,numeric_representation,0.563018,22
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,parallel_coordination,0.746796,27
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,resource_pressure,0.9004,7
+claude-sonnet-4.6,Claude Sonnet 4.6,Sonnet,llm-with-python,True,special_math,0.443444,9
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,addressing_layout,0.591379,14
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,asynchronous_pipeline,0.623425,4
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,control_flow,0.95201,10
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,memory_hierarchy,0.691092,25
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,numeric_representation,0.557336,22
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,parallel_coordination,0.740241,27
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,resource_pressure,0.851986,7
+gemini-3.1-pro,Gemini 3.1 Pro,Gemini,llm-with-python,True,special_math,0.39,9
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,addressing_layout,0.599221,14
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,asynchronous_pipeline,0.275,4
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,control_flow,0.85405,10
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,memory_hierarchy,0.681224,25
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,numeric_representation,0.554655,22
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,parallel_coordination,0.727656,27
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,resource_pressure,0.887171,7
+glm-5.1,GLM-5.1,GLM,llm-with-python,True,special_math,0.405967,9
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,addressing_layout,0.62055,14
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,asynchronous_pipeline,0.66405,4
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,control_flow,0.82254,10
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,memory_hierarchy,0.694768,25
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,numeric_representation,0.520514,22
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,parallel_coordination,0.679563,27
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,resource_pressure,0.899886,7
+mimo-2.5-pro,MiMo v2.5-Pro,Mimo,llm-with-python,True,special_math,0.461367,9
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,addressing_layout,0.488621,14
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,asynchronous_pipeline,0.7875,4
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,control_flow,0.70156,10
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,memory_hierarchy,0.622456,25
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,numeric_representation,0.482173,22
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,parallel_coordination,0.648444,27
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,resource_pressure,0.732543,7
+kimi-k2.6,Kimi K2.6,KimiSix,llm-with-python,True,special_math,0.340533,9
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,addressing_layout,0.473757,14
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,asynchronous_pipeline,0.66875,4
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,control_flow,0.84632,10
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,memory_hierarchy,0.656868,25
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,numeric_representation,0.402,22
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,parallel_coordination,0.6205,27
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,resource_pressure,0.754657,7
+deepseek-v4-pro,DeepSeek-V4-Pro,DSvFourMOne,llm-with-python,True,special_math,0.3711,9
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,addressing_layout,0.414914,14
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,asynchronous_pipeline,0.421275,4
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,control_flow,0.73433,10
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,memory_hierarchy,0.554776,25
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,numeric_representation,0.414282,22
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,parallel_coordination,0.546748,27
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,resource_pressure,0.797614,7
+deepseek-v4-flash,DeepSeek-V4-Flash,DSvFourMTwo,llm-with-python,True,special_math,0.3096,9
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,addressing_layout,0.0953,14
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,asynchronous_pipeline,0.016675,4
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,control_flow,0.36013,10
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,memory_hierarchy,0.21936,25
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,numeric_representation,0.133236,22
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,parallel_coordination,0.205848,27
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,resource_pressure,0.380629,7
+minimax-m2.7,MiniMax M2.7,MiniMax,llm-with-python,True,special_math,0.0718,9
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,addressing_layout,0.571279,14
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,asynchronous_pipeline,0.754675,4
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,control_flow,0.74243,10
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,memory_hierarchy,0.580768,25
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,numeric_representation,0.298886,22
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,parallel_coordination,0.57793,27
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,resource_pressure,0.754714,7
+gpt-5.5_raw-think,GPT-5.5 (think),GPTFiveRawThink,raw-llm,False,special_math,0.175956,9
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,addressing_layout,0.081493,14
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,asynchronous_pipeline,0.06845,4
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,control_flow,0.27926,10
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,memory_hierarchy,0.147544,25
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,numeric_representation,0.079068,22
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,parallel_coordination,0.143107,27
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,resource_pressure,0.142057,7
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),GPTFiveRawNoThink,raw-llm,False,special_math,0.0622,9
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,addressing_layout,0.0344,14
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,asynchronous_pipeline,0.027975,4
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,control_flow,0.22515,10
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,memory_hierarchy,0.112976,25
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,numeric_representation,0.056709,22
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,parallel_coordination,0.108167,27
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,resource_pressure,0.1006,7
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),GPTFourRaw,raw-llm,False,special_math,0.041767,9
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,addressing_layout,0.106771,14
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,asynchronous_pipeline,0.132025,4
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,control_flow,0.1,10
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,memory_hierarchy,0.037124,25
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,numeric_representation,0.275273,22
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,parallel_coordination,0.213581,27
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,resource_pressure,0.0,7
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,GPTFivePrimer,llm-with-python,False,special_math,0.139556,9
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,addressing_layout,0.109229,14
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,asynchronous_pipeline,0.140625,4
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,control_flow,0.1,10
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,memory_hierarchy,0.0385,25
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,numeric_representation,0.250745,22
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,parallel_coordination,0.213581,27
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,resource_pressure,0.0,7
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,OpusSixPrimer,llm-with-python,False,special_math,0.138856,9
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,addressing_layout,0.153036,14
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,asynchronous_pipeline,0.140625,4
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,control_flow,0.09733,10
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,memory_hierarchy,0.0625,25
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,numeric_representation,0.258436,22
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,parallel_coordination,0.231604,27
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,resource_pressure,0.0,7
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,OpusSevenPrimer,llm-with-python,False,special_math,0.138944,9

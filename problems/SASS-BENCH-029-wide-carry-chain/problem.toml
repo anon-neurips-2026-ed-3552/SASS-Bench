@@ -1,0 +1,85 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-029-wide-carry-chain"
+name = "Per-lane wide integer carry chain"
+description = "Each lane reads two 64-bit integers represented as uint32 low/high words, performs two explicit carry-propagating additions, and stores the final low/high result. Correct answers require tracking low-word overflow into the high word across multiple stages."
+
+[datagen]
+seed = 42
+target = "input"
+n = 128
+output_fn = "wide_carry_chain"
+
+[[variants]]
+name = "carry_dense"
+
+[[variants]]
+name = "staggered_carries"
+
+[[variants]]
+name = "mixed_words"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 64
+bits = 32
+
+[[extract.probes]]
+instr = 11
+reg = "R0"
+
+[[extract.probes]]
+instr = 21
+reg = "R11"
+
+[[extract.probes]]
+instr = 21
+reg = "R13"
+
+[[extract.probes]]
+instr = 22
+reg = "R0"
+
+[[extract.probes]]
+instr = 25
+reg = "R13"
+
+[[extract.probes]]
+instr = 27
+reg = "R9"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "uint32*"
+
+[[inputs]]
+name = "output"
+type = "uint32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 128
+
+[expected_outputs.arrays.output]
+type = "uint32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["numeric_representation"]
+tags = ["bit_manipulation"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

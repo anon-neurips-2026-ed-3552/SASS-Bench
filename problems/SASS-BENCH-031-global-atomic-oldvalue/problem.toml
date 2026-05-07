@@ -1,0 +1,108 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-031-global-atomic-oldvalue"
+name = "Deterministic global atomic old-value phases"
+description = "Each CTA first performs contended global atomicAdd updates into a CTA-private counter slice, then two CTAs publish to shared global counters in an explicitly ordered two-phase protocol. Correct answers require understanding both contended global atomic accumulation and deterministic old-value semantics."
+
+[datagen]
+seed = 42
+target = "data"
+n = 64
+output_fn = "global_atomic_oldvalue"
+
+[[variants]]
+name = "balanced"
+
+[[variants]]
+name = "skewed"
+
+[[variants]]
+name = "signed"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 4
+n = 12
+bits = 32
+
+[[extract.probes]]
+instr = 13
+reg = "R4"
+cta = 1
+
+[[extract.probes]]
+instr = 22
+reg = "R11"
+cta = 1
+
+[[extract.probes]]
+instr = 28
+reg = "R4"
+cta = 1
+
+[[extract.probes]]
+instr = 36
+reg = "R9"
+cta = 1
+
+[[extract.probes]]
+instr = 48
+reg = "R2"
+cta = 1
+
+[[extract.probes]]
+instr = 57
+reg = "R13"
+cta = 1
+
+[[extract.probes]]
+instr = 72
+reg = "R5"
+cta = 1
+
+[launch]
+grid = [2, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "data"
+type = "int32*"
+
+[[inputs]]
+name = "phase_totals"
+type = "int32*"
+
+[[inputs]]
+name = "counters"
+type = "int32*"
+
+[[inputs]]
+name = "ready"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 64
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["memory_hierarchy", "parallel_coordination"]
+tags = ["global_atomics", "multi_cta", "global_memory_synchronization"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

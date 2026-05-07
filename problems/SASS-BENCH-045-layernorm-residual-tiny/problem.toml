@@ -1,0 +1,118 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-045-layernorm-residual-tiny"
+name = "Tiny residual LayerNorm"
+description = "A single CTA performs a transformer-style residual add followed by LayerNorm over 128 FP32 elements. Correct answers require following the realistic fused path: residual fusion, mean reduction, variance reduction, reciprocal square root, and affine transform."
+
+[datagen]
+seed = 42
+target = "input"
+n = 512
+output_fn = "layernorm_residual_tiny"
+
+[[variants]]
+name = "smooth"
+
+[[variants]]
+name = "shifted"
+
+[[variants]]
+name = "signed_mix"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 128
+bits = 32
+
+[[extract.probes]]
+instr = 6
+reg = "R7"
+warp = 0
+
+[[extract.probes]]
+instr = 8
+reg = "R10"
+warp = 0
+
+[[extract.probes]]
+instr = 16
+reg = "R7"
+warp = 0
+
+[[extract.probes]]
+instr = 25
+reg = "R11"
+warp = 0
+iteration = 0
+
+[[extract.probes]]
+instr = 43
+reg = "R8"
+warp = 0
+
+[[extract.probes]]
+instr = 62
+reg = "R7"
+warp = 0
+
+[[extract.probes]]
+instr = 63
+reg = "R3"
+warp = 0
+
+[[extract.probes]]
+instr = 71
+reg = "R3"
+warp = 0
+iteration = 0
+
+[[extract.probes]]
+instr = 102
+reg = "R3"
+warp = 0
+
+[[extract.probes]]
+instr = 122
+reg = "R0"
+warp = 0
+
+[[extract.probes]]
+instr = 124
+reg = "R7"
+warp = 0
+
+[launch]
+grid = [1, 1, 1]
+block = [128, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "float*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 128
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["memory_hierarchy", "parallel_coordination", "numeric_representation", "special_math"]
+tags = ["shared_memory", "multi_warp_coordination", "mixed_precision", "transcendentals"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

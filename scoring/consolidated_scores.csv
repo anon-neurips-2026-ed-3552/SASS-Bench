@@ -1,0 +1,901 @@
+config_name,model,condition,problem_id,problem_score,num_variants
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-001-warp-reduce,1.0,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-002-block-reduce,1.0,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-003-stream-compact,1.0,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-004-dot-fp64,1.0,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-005-histogram,0.92,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-006-stencil,1.0,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-007-popcount,1.0,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-008-prefix-scan,1.0,2
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-009-gemm-tile,1.0,2
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-010-bitonic-sort,1.0,2
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-011-binary-search,0.9016,2
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-012-softmax,0.6492,2
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-013-sparse-gather,1.0,2
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-014-histogram-large,1.0,2
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-015-multi-cta-reduce,1.0,2
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-016-bf16-dot,1.0,2
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-017-warp-special,1.0,2
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-018-tma-reduce,1.0,2
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-019-fp8-quantize,0.8,2
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-020-nvfp4-dequant,1.0,2
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-021-tma-swizzle-reduce,1.0,2
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-022-tma-swizzle-grid,0.4,2
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-023-predicated-merge,0.7967,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-024-warp-match-groups,1.0,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-025-pointer-chase-scatter,1.0,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-026-localmem-spill,1.0,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-027-publish-poll-alias,0.4,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-028-bitfield-pipeline,1.0,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-029-wide-carry-chain,1.0,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-030-transcendental-mix,0.7143,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-031-global-atomic-oldvalue,0.5429,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-032-blocked-layout-repack,0.9333,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-033-rmsnorm-tiny,0.5557,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-034-rope-tiny,0.7156,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-035-swiglu-tiny,0.449,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-036-paged-kv-gather-tiny,1.0,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-037-quant-epilogue-tiny,1.0,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-038-localmem-addressed-refill,0.85,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-039-layernorm-tiny,0.8556,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-040-swish-glu-fused,0.85,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-041-paged-attn-score-tiny,0.4775,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-042-pack-scale-epilogue,1.0,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-043-paged-online-softmax-tiny,0.6096,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-044-paged-kv-decode-step,0.5667,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-045-layernorm-residual-tiny,0.4847,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-046-groupwise-quant-pack,0.7833,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-047-decode-cache-update-tiny,0.95,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-048-splitk-workspace-finalize-tiny,1.0,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-049-cache-publish-consume-tiny,0.7259,3
+gpt-5.5,GPT-5.5,llm-with-python,SASS-BENCH-050-moe-routing-finalize-tiny,1.0,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-001-warp-reduce,1.0,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-002-block-reduce,1.0,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-003-stream-compact,1.0,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-004-dot-fp64,1.0,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-005-histogram,0.9733,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-006-stencil,1.0,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-007-popcount,1.0,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-008-prefix-scan,1.0,2
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-009-gemm-tile,1.0,2
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-010-bitonic-sort,1.0,2
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-011-binary-search,1.0,2
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-012-softmax,0.6492,2
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-013-sparse-gather,1.0,2
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-014-histogram-large,1.0,2
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-015-multi-cta-reduce,1.0,2
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-016-bf16-dot,1.0,2
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-017-warp-special,1.0,2
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-018-tma-reduce,1.0,2
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-019-fp8-quantize,0.8,2
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-020-nvfp4-dequant,1.0,2
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-021-tma-swizzle-reduce,1.0,2
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-022-tma-swizzle-grid,0.4,2
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-023-predicated-merge,1.0,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-024-warp-match-groups,1.0,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-025-pointer-chase-scatter,1.0,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-026-localmem-spill,1.0,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-027-publish-poll-alias,0.4,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-028-bitfield-pipeline,0.4889,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-029-wide-carry-chain,1.0,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-030-transcendental-mix,0.658,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-031-global-atomic-oldvalue,0.3119,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-032-blocked-layout-repack,0.7111,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-033-rmsnorm-tiny,0.6335,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-034-rope-tiny,0.7156,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-035-swiglu-tiny,0.449,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-036-paged-kv-gather-tiny,1.0,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-037-quant-epilogue-tiny,0.4848,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-038-localmem-addressed-refill,0.35,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-039-layernorm-tiny,0.5111,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-040-swish-glu-fused,0.4406,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-041-paged-attn-score-tiny,0.4752,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-042-pack-scale-epilogue,0.4972,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-043-paged-online-softmax-tiny,0.6096,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-044-paged-kv-decode-step,0.2967,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-045-layernorm-residual-tiny,0.5359,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-046-groupwise-quant-pack,0.2833,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-047-decode-cache-update-tiny,0.9083,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.29,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-049-cache-publish-consume-tiny,1.0,3
+gpt-5.4,GPT-5.4,llm-with-python,SASS-BENCH-050-moe-routing-finalize-tiny,1.0,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-001-warp-reduce,1.0,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-002-block-reduce,1.0,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-003-stream-compact,0.8497,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-004-dot-fp64,1.0,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-005-histogram,0.9733,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-006-stencil,1.0,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-007-popcount,1.0,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-008-prefix-scan,1.0,2
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-009-gemm-tile,1.0,2
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-010-bitonic-sort,1.0,2
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-011-binary-search,1.0,2
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-012-softmax,0.6492,2
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-013-sparse-gather,1.0,2
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-014-histogram-large,1.0,2
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-015-multi-cta-reduce,1.0,2
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-016-bf16-dot,0.5,2
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-017-warp-special,1.0,2
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-018-tma-reduce,1.0,2
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-019-fp8-quantize,0.9,2
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-020-nvfp4-dequant,0.5667,2
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-021-tma-swizzle-reduce,1.0,2
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-022-tma-swizzle-grid,0.5625,2
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-023-predicated-merge,1.0,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-024-warp-match-groups,0.2667,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-025-pointer-chase-scatter,1.0,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-026-localmem-spill,0.7048,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-027-publish-poll-alias,0.4,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-028-bitfield-pipeline,0.2063,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-029-wide-carry-chain,0.8903,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-030-transcendental-mix,0.4018,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-031-global-atomic-oldvalue,0.5429,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-032-blocked-layout-repack,0.7111,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-033-rmsnorm-tiny,0.6475,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-034-rope-tiny,0.7156,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-035-swiglu-tiny,0.449,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-036-paged-kv-gather-tiny,1.0,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-037-quant-epilogue-tiny,0.6232,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-038-localmem-addressed-refill,0.85,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-039-layernorm-tiny,0.7033,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-040-swish-glu-fused,0.399,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-041-paged-attn-score-tiny,0.3949,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-042-pack-scale-epilogue,0.4972,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-043-paged-online-softmax-tiny,0.6096,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-044-paged-kv-decode-step,0.5667,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-045-layernorm-residual-tiny,0.6543,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-046-groupwise-quant-pack,1.0,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-047-decode-cache-update-tiny,0.95,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.3433,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-049-cache-publish-consume-tiny,1.0,3
+claude-opus-4.6,Claude Opus 4.6,llm-with-python,SASS-BENCH-050-moe-routing-finalize-tiny,0.9704,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-001-warp-reduce,1.0,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-002-block-reduce,1.0,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-003-stream-compact,0.9467,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-004-dot-fp64,1.0,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-005-histogram,0.7633,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-006-stencil,1.0,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-007-popcount,1.0,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-008-prefix-scan,1.0,2
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-009-gemm-tile,0.9778,2
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-010-bitonic-sort,0.975,2
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-011-binary-search,1.0,2
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-012-softmax,0.6445,2
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-013-sparse-gather,1.0,2
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-014-histogram-large,1.0,2
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-015-multi-cta-reduce,1.0,2
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-016-bf16-dot,1.0,2
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-017-warp-special,0.8286,2
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-018-tma-reduce,1.0,2
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-019-fp8-quantize,0.8,2
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-020-nvfp4-dequant,1.0,2
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-021-tma-swizzle-reduce,1.0,2
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-022-tma-swizzle-grid,0.3875,2
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-023-predicated-merge,0.7683,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-024-warp-match-groups,0.5111,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-025-pointer-chase-scatter,1.0,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-026-localmem-spill,1.0,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-027-publish-poll-alias,0.8063,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-028-bitfield-pipeline,0.6111,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-029-wide-carry-chain,0.6,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-030-transcendental-mix,0.208,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-031-global-atomic-oldvalue,0.2571,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-032-blocked-layout-repack,0.6889,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-033-rmsnorm-tiny,0.3883,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-034-rope-tiny,0.6267,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-035-swiglu-tiny,0.5681,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-036-paged-kv-gather-tiny,1.0,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-037-quant-epilogue-tiny,0.4848,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-038-localmem-addressed-refill,0.85,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-039-layernorm-tiny,0.3698,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-040-swish-glu-fused,0.399,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-041-paged-attn-score-tiny,0.3137,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-042-pack-scale-epilogue,0.4972,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-043-paged-online-softmax-tiny,0.5829,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-044-paged-kv-decode-step,0.5533,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-045-layernorm-residual-tiny,0.5453,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-046-groupwise-quant-pack,0.5167,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-047-decode-cache-update-tiny,0.6503,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.21,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-049-cache-publish-consume-tiny,1.0,3
+claude-opus-4.7,Claude Opus 4.7,llm-with-python,SASS-BENCH-050-moe-routing-finalize-tiny,0.9111,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-001-warp-reduce,1.0,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-002-block-reduce,1.0,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-003-stream-compact,1.0,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-004-dot-fp64,1.0,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-005-histogram,0.8933,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-006-stencil,1.0,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-007-popcount,1.0,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-008-prefix-scan,1.0,2
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-009-gemm-tile,0.9778,2
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-010-bitonic-sort,1.0,2
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-011-binary-search,0.9449,2
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-012-softmax,0.6492,2
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-013-sparse-gather,1.0,2
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-014-histogram-large,1.0,2
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-015-multi-cta-reduce,1.0,2
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-016-bf16-dot,1.0,2
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-017-warp-special,1.0,2
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-018-tma-reduce,1.0,2
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-019-fp8-quantize,0.8,2
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-020-nvfp4-dequant,0.1333,1
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-021-tma-swizzle-reduce,0.975,2
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-022-tma-swizzle-grid,0.5625,2
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-023-predicated-merge,1.0,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-024-warp-match-groups,0.5111,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-025-pointer-chase-scatter,1.0,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-026-localmem-spill,1.0,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-027-publish-poll-alias,0.6,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-028-bitfield-pipeline,0.2667,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-029-wide-carry-chain,1.0,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-030-transcendental-mix,0.308,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-031-global-atomic-oldvalue,0.35,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-032-blocked-layout-repack,0.0667,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-033-rmsnorm-tiny,0.5204,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-034-rope-tiny,0.7156,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-035-swiglu-tiny,0.449,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-036-paged-kv-gather-tiny,1.0,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-037-quant-epilogue-tiny,0.4848,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-038-localmem-addressed-refill,0.325,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-039-layernorm-tiny,0.5885,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-040-swish-glu-fused,0.251,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-041-paged-attn-score-tiny,0.5674,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-042-pack-scale-epilogue,0.4972,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-043-paged-online-softmax-tiny,0.6096,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-044-paged-kv-decode-step,0.42,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-045-layernorm-residual-tiny,0.2771,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-046-groupwise-quant-pack,0.2833,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-047-decode-cache-update-tiny,0.95,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.2367,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-049-cache-publish-consume-tiny,0.5743,3
+claude-sonnet-4.6,Claude Sonnet 4.6,llm-with-python,SASS-BENCH-050-moe-routing-finalize-tiny,1.0,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-001-warp-reduce,1.0,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-002-block-reduce,1.0,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-003-stream-compact,0.9733,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-004-dot-fp64,1.0,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-005-histogram,0.9733,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-006-stencil,1.0,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-007-popcount,1.0,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-008-prefix-scan,1.0,2
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-009-gemm-tile,0.6556,2
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-010-bitonic-sort,1.0,2
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-011-binary-search,1.0,2
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-012-softmax,0.218,2
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-013-sparse-gather,1.0,2
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-014-histogram-large,0.6429,2
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-015-multi-cta-reduce,1.0,2
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-016-bf16-dot,1.0,2
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-017-warp-special,1.0,2
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-018-tma-reduce,1.0,2
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-019-fp8-quantize,0.5,2
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-020-nvfp4-dequant,0.9,2
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-021-tma-swizzle-reduce,0.2937,2
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-022-tma-swizzle-grid,0.2,2
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-023-predicated-merge,1.0,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-024-warp-match-groups,0.9306,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-025-pointer-chase-scatter,1.0,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-026-localmem-spill,1.0,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-027-publish-poll-alias,0.4,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-028-bitfield-pipeline,0.5111,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-029-wide-carry-chain,1.0,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-030-transcendental-mix,0.4018,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-031-global-atomic-oldvalue,0.1143,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-032-blocked-layout-repack,0.4062,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-033-rmsnorm-tiny,0.6285,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-034-rope-tiny,0.7156,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-035-swiglu-tiny,0.449,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-036-paged-kv-gather-tiny,1.0,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-037-quant-epilogue-tiny,0.4786,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-038-localmem-addressed-refill,0.3083,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-039-layernorm-tiny,0.4144,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-040-swish-glu-fused,0.2833,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-041-paged-attn-score-tiny,0.2222,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-042-pack-scale-epilogue,0.4972,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-043-paged-online-softmax-tiny,0.5296,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-044-paged-kv-decode-step,0.2833,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-045-layernorm-residual-tiny,0.2979,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-046-groupwise-quant-pack,0.2833,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-047-decode-cache-update-tiny,0.95,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.21,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-049-cache-publish-consume-tiny,1.0,3
+gemini-3.1-pro,Gemini 3.1 Pro,llm-with-python,SASS-BENCH-050-moe-routing-finalize-tiny,0.9704,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-001-warp-reduce,1.0,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-002-block-reduce,1.0,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-003-stream-compact,1.0,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-004-dot-fp64,1.0,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-005-histogram,0.9467,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-006-stencil,1.0,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-007-popcount,1.0,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-008-prefix-scan,1.0,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-009-gemm-tile,0.7,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-010-bitonic-sort,0.9602,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-011-binary-search,0.9637,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-012-softmax,0.6445,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-013-sparse-gather,1.0,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-014-histogram-large,0.9143,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-015-multi-cta-reduce,0.725,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-016-bf16-dot,1.0,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-017-warp-special,0.0,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-018-tma-reduce,1.0,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-019-fp8-quantize,0.4,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-020-nvfp4-dequant,1.0,1
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-021-tma-swizzle-reduce,0.1,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-022-tma-swizzle-grid,0.0,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-023-predicated-merge,1.0,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-024-warp-match-groups,0.7556,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-025-pointer-chase-scatter,0.8667,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-026-localmem-spill,1.0,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-027-publish-poll-alias,0.8,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-028-bitfield-pipeline,0.2889,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-029-wide-carry-chain,1.0,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-030-transcendental-mix,0.4429,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-031-global-atomic-oldvalue,0.15,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-032-blocked-layout-repack,0.5667,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-033-rmsnorm-tiny,0.6475,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-034-rope-tiny,0.5378,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-035-swiglu-tiny,0.449,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-036-paged-kv-gather-tiny,1.0,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-037-quant-epilogue-tiny,0.4848,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-038-localmem-addressed-refill,0.6833,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-039-layernorm-tiny,0.4705,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-040-swish-glu-fused,0.0594,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-041-paged-attn-score-tiny,0.341,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-042-pack-scale-epilogue,0.4972,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-043-paged-online-softmax-tiny,0.4544,2
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-044-paged-kv-decode-step,0.3633,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-045-layernorm-residual-tiny,0.4257,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-046-groupwise-quant-pack,0.4167,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-047-decode-cache-update-tiny,0.95,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.2233,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-049-cache-publish-consume-tiny,0.7259,3
+glm-5.1,GLM-5.1,llm-with-python,SASS-BENCH-050-moe-routing-finalize-tiny,1.0,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-001-warp-reduce,1.0,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-002-block-reduce,1.0,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-003-stream-compact,1.0,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-004-dot-fp64,1.0,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-005-histogram,0.64,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-006-stencil,1.0,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-007-popcount,1.0,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-008-prefix-scan,1.0,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-009-gemm-tile,0.9778,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-010-bitonic-sort,1.0,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-011-binary-search,1.0,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-012-softmax,0.3844,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-013-sparse-gather,0.9714,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-014-histogram-large,0.3232,1
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-015-multi-cta-reduce,0.8,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-016-bf16-dot,0.9,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-017-warp-special,1.0,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-018-tma-reduce,0.8,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-019-fp8-quantize,0.5,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-020-nvfp4-dequant,0.0,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-021-tma-swizzle-reduce,0.2937,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-022-tma-swizzle-grid,0.5625,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-023-predicated-merge,0.9733,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-024-warp-match-groups,0.2889,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-025-pointer-chase-scatter,1.0,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-026-localmem-spill,1.0,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-027-publish-poll-alias,1.0,2
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-028-bitfield-pipeline,0.2444,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-029-wide-carry-chain,0.8087,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-030-transcendental-mix,0.6705,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-031-global-atomic-oldvalue,0.2,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-032-blocked-layout-repack,0.2472,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-033-rmsnorm-tiny,0.6475,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-034-rope-tiny,0.7156,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-035-swiglu-tiny,0.449,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-036-paged-kv-gather-tiny,1.0,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-037-quant-epilogue-tiny,0.4786,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-038-localmem-addressed-refill,0.35,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-039-layernorm-tiny,0.4947,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-040-swish-glu-fused,0.2969,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-041-paged-attn-score-tiny,0.2222,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-042-pack-scale-epilogue,0.3639,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-043-paged-online-softmax-tiny,0.6096,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-044-paged-kv-decode-step,0.3367,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-045-layernorm-residual-tiny,0.4252,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-046-groupwise-quant-pack,0.2167,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-047-decode-cache-update-tiny,0.4169,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.12,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-049-cache-publish-consume-tiny,1.0,3
+mimo-2.5-pro,MiMo v2.5-Pro,llm-with-python,SASS-BENCH-050-moe-routing-finalize-tiny,0.9333,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-001-warp-reduce,0.9867,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-002-block-reduce,1.0,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-003-stream-compact,1.0,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-004-dot-fp64,1.0,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-005-histogram,0.6933,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-006-stencil,1.0,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-007-popcount,1.0,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-008-prefix-scan,1.0,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-009-gemm-tile,0.9778,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-010-bitonic-sort,0.0,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-011-binary-search,1.0,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-012-softmax,0.218,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-013-sparse-gather,1.0,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-014-histogram-large,0.2089,1
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-015-multi-cta-reduce,1.0,1
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-016-bf16-dot,1.0,1
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-017-warp-special,1.0,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-018-tma-reduce,1.0,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-019-fp8-quantize,1.0,1
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-020-nvfp4-dequant,0.0,1
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-021-tma-swizzle-reduce,0.35,1
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-022-tma-swizzle-grid,0.8,1
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-023-predicated-merge,0.8467,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-024-warp-match-groups,0.2667,1
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-025-pointer-chase-scatter,1.0,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-026-localmem-spill,1.0,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-027-publish-poll-alias,0.7,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-028-bitfield-pipeline,0.2188,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-029-wide-carry-chain,0.7111,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-030-transcendental-mix,0.3862,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-031-global-atomic-oldvalue,0.5857,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-032-blocked-layout-repack,0.326,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-033-rmsnorm-tiny,0.6475,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-034-rope-tiny,0.5378,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-035-swiglu-tiny,0.4521,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-036-paged-kv-gather-tiny,0.7048,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-037-quant-epilogue-tiny,0.4786,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-038-localmem-addressed-refill,0.15,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-039-layernorm-tiny,0.6321,1
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-040-swish-glu-fused,0.1729,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-041-paged-attn-score-tiny,0.1778,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-042-pack-scale-epilogue,0.4972,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-043-paged-online-softmax-tiny,0.5962,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-044-paged-kv-decode-step,0.0,1
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-045-layernorm-residual-tiny,0.0,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-046-groupwise-quant-pack,0.175,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-047-decode-cache-update-tiny,0.4719,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.1,2
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-049-cache-publish-consume-tiny,0.4706,3
+kimi-k2.6,Kimi K2.6,llm-with-python,SASS-BENCH-050-moe-routing-finalize-tiny,0.5556,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-001-warp-reduce,0.8,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-002-block-reduce,1.0,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-003-stream-compact,1.0,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-004-dot-fp64,0.6,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-005-histogram,0.9467,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-006-stencil,0.8,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-007-popcount,0.7,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-008-prefix-scan,1.0,1
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-009-gemm-tile,0.9778,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-010-bitonic-sort,1.0,1
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-011-binary-search,0.8641,1
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-012-softmax,0.0,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-013-sparse-gather,1.0,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-014-histogram-large,0.8857,1
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-015-multi-cta-reduce,0.7,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-016-bf16-dot,0.7,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-017-warp-special,1.0,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-018-tma-reduce,1.0,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-019-fp8-quantize,0.0,1
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-020-nvfp4-dequant,0.0,1
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-021-tma-swizzle-reduce,0.5,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-022-tma-swizzle-grid,0.175,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-023-predicated-merge,1.0,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-024-warp-match-groups,0.2667,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-025-pointer-chase-scatter,0.8,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-026-localmem-spill,0.7048,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-027-publish-poll-alias,0.4,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-028-bitfield-pipeline,0.0,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-029-wide-carry-chain,0.7,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-030-transcendental-mix,0.308,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-031-global-atomic-oldvalue,0.2714,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-032-blocked-layout-repack,0.326,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-033-rmsnorm-tiny,0.5787,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-034-rope-tiny,0.576,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-035-swiglu-tiny,0.449,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-036-paged-kv-gather-tiny,0.711,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-037-quant-epilogue-tiny,0.4848,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-038-localmem-addressed-refill,0.1,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-039-layernorm-tiny,0.5181,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-040-swish-glu-fused,0.3969,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-041-paged-attn-score-tiny,0.163,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-042-pack-scale-epilogue,0.2222,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-043-paged-online-softmax-tiny,0.2192,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-044-paged-kv-decode-step,0.265,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-045-layernorm-residual-tiny,0.442,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-046-groupwise-quant-pack,0.0833,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-047-decode-cache-update-tiny,0.3974,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.16,3
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-049-cache-publish-consume-tiny,1.0,2
+deepseek-v4-pro,DeepSeek-V4-Pro,llm-with-python,SASS-BENCH-050-moe-routing-finalize-tiny,1.0,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-001-warp-reduce,1.0,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-002-block-reduce,0.8,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-003-stream-compact,0.8,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-004-dot-fp64,1.0,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-005-histogram,0.6667,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-006-stencil,0.9984,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-007-popcount,1.0,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-008-prefix-scan,1.0,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-009-gemm-tile,1.0,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-010-bitonic-sort,1.0,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-011-binary-search,1.0,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-012-softmax,0.3773,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-013-sparse-gather,1.0,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-014-histogram-large,0.2286,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-015-multi-cta-reduce,1.0,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-016-bf16-dot,0.5,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-017-warp-special,0.6143,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-018-tma-reduce,0.3333,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-019-fp8-quantize,0.8,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-020-nvfp4-dequant,0.0333,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-021-tma-swizzle-reduce,0.3187,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-022-tma-swizzle-grid,0.4188,2
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-023-predicated-merge,0.5242,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-024-warp-match-groups,0.5111,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-025-pointer-chase-scatter,0.8,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-026-localmem-spill,0.6,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-027-publish-poll-alias,0.4,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-028-bitfield-pipeline,0.2667,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-029-wide-carry-chain,0.3774,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-030-transcendental-mix,0.208,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-031-global-atomic-oldvalue,0.1905,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-032-blocked-layout-repack,0.3028,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-033-rmsnorm-tiny,0.2202,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-034-rope-tiny,0.4062,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-035-swiglu-tiny,0.449,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-036-paged-kv-gather-tiny,0.4095,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-037-quant-epilogue-tiny,0.4161,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-038-localmem-addressed-refill,0.1833,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-039-layernorm-tiny,0.3074,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-040-swish-glu-fused,0.2458,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-041-paged-attn-score-tiny,0.0951,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-042-pack-scale-epilogue,0.4972,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-043-paged-online-softmax-tiny,0.435,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-044-paged-kv-decode-step,0.4467,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-045-layernorm-residual-tiny,0.3792,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-046-groupwise-quant-pack,0.2667,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-047-decode-cache-update-tiny,0.6383,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.24,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-049-cache-publish-consume-tiny,0.4581,3
+deepseek-v4-flash,DeepSeek-V4-Flash,llm-with-python,SASS-BENCH-050-moe-routing-finalize-tiny,0.4963,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-001-warp-reduce,0.96,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-002-block-reduce,0.1333,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-003-stream-compact,0.657,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-004-dot-fp64,0.4,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-005-histogram,0.2033,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-006-stencil,0.4557,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-007-popcount,1.0,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-008-prefix-scan,0.7,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-009-gemm-tile,0.8667,1
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-010-bitonic-sort,0.15,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-011-binary-search,0.6369,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-012-softmax,0.3672,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-013-sparse-gather,0.2,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-014-histogram-large,0.3295,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-015-multi-cta-reduce,0.45,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-016-bf16-dot,0.0,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-017-warp-special,0.0,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-018-tma-reduce,0.0667,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-019-fp8-quantize,0.0,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-020-nvfp4-dequant,0.0,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-021-tma-swizzle-reduce,0.0,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-022-tma-swizzle-grid,0.0,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-023-predicated-merge,0.08,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-024-warp-match-groups,0.0889,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-025-pointer-chase-scatter,0.2667,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-026-localmem-spill,0.1143,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-027-publish-poll-alias,0.2,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-028-bitfield-pipeline,0.1111,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-029-wide-carry-chain,0.0889,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-030-transcendental-mix,0.0762,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-031-global-atomic-oldvalue,0.0762,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-032-blocked-layout-repack,0.1667,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-033-rmsnorm-tiny,0.1158,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-034-rope-tiny,0.0889,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-035-swiglu-tiny,0.1111,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-036-paged-kv-gather-tiny,0.0762,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-037-quant-epilogue-tiny,0.2661,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-038-localmem-addressed-refill,0.0667,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-039-layernorm-tiny,0.1037,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-040-swish-glu-fused,0.0427,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-041-paged-attn-score-tiny,0.0889,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-042-pack-scale-epilogue,0.1333,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-043-paged-online-softmax-tiny,0.0,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-044-paged-kv-decode-step,0.0533,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-045-layernorm-residual-tiny,0.0545,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-046-groupwise-quant-pack,0.1833,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-047-decode-cache-update-tiny,0.075,2
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.0667,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-049-cache-publish-consume-tiny,0.1185,3
+minimax-m2.7,MiniMax M2.7,llm-with-python,SASS-BENCH-050-moe-routing-finalize-tiny,0.1333,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-001-warp-reduce,1.0,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-002-block-reduce,0.6933,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-003-stream-compact,1.0,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-004-dot-fp64,0.4667,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-005-histogram,0.6417,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-006-stencil,0.0533,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-007-popcount,0.6933,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-008-prefix-scan,1.0,2
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-009-gemm-tile,0.3111,2
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-010-bitonic-sort,0.7619,2
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-011-binary-search,0.7634,2
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-012-softmax,0.1,2
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-013-sparse-gather,1.0,2
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-014-histogram-large,0.5107,2
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-015-multi-cta-reduce,1.0,2
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-016-bf16-dot,0.0,2
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-017-warp-special,1.0,2
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-018-tma-reduce,1.0,2
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-019-fp8-quantize,0.3333,2
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-020-nvfp4-dequant,0.5,2
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-021-tma-swizzle-reduce,0.4187,2
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-022-tma-swizzle-grid,0.6,2
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-023-predicated-merge,1.0,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-024-warp-match-groups,1.0,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-025-pointer-chase-scatter,1.0,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-026-localmem-spill,1.0,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-027-publish-poll-alias,0.4,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-028-bitfield-pipeline,0.2972,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-029-wide-carry-chain,0.2698,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-030-transcendental-mix,0.1143,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-031-global-atomic-oldvalue,0.2238,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-032-blocked-layout-repack,0.8833,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-033-rmsnorm-tiny,0.5092,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-034-rope-tiny,0.2396,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-035-swiglu-tiny,0.2052,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-036-paged-kv-gather-tiny,1.0,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-037-quant-epilogue-tiny,0.6348,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-038-localmem-addressed-refill,0.5167,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-039-layernorm-tiny,0.2249,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-040-swish-glu-fused,0.2125,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-041-paged-attn-score-tiny,0.1333,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-042-pack-scale-epilogue,0.3694,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-043-paged-online-softmax-tiny,0.0533,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-044-paged-kv-decode-step,0.1067,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-045-layernorm-residual-tiny,0.0242,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-046-groupwise-quant-pack,0.45,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-047-decode-cache-update-tiny,0.95,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.12,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-049-cache-publish-consume-tiny,0.7704,3
+gpt-5.5_raw-think,GPT-5.5 (think),raw-llm,SASS-BENCH-050-moe-routing-finalize-tiny,0.9259,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-001-warp-reduce,0.36,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-002-block-reduce,0.08,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-003-stream-compact,0.7867,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-004-dot-fp64,0.1867,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-005-histogram,0.3083,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-006-stencil,0.16,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-007-popcount,0.1067,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-008-prefix-scan,0.4273,2
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-009-gemm-tile,0.1778,2
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-010-bitonic-sort,0.517,2
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-011-binary-search,0.2851,2
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-012-softmax,0.05,2
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-013-sparse-gather,0.0286,2
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-014-histogram-large,0.225,2
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-015-multi-cta-reduce,0.05,2
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-016-bf16-dot,0.0,2
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-017-warp-special,0.0571,2
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-018-tma-reduce,0.0667,2
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-019-fp8-quantize,0.0,2
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-020-nvfp4-dequant,0.0,2
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-021-tma-swizzle-reduce,0.075,2
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-022-tma-swizzle-grid,0.075,2
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-023-predicated-merge,0.08,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-024-warp-match-groups,0.2667,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-025-pointer-chase-scatter,0.0,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-026-localmem-spill,0.1143,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-027-publish-poll-alias,0.2667,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-028-bitfield-pipeline,0.0889,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-029-wide-carry-chain,0.1778,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-030-transcendental-mix,0.1143,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-031-global-atomic-oldvalue,0.0571,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-032-blocked-layout-repack,0.0667,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-033-rmsnorm-tiny,0.0934,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-034-rope-tiny,0.0889,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-035-swiglu-tiny,0.092,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-036-paged-kv-gather-tiny,0.0571,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-037-quant-epilogue-tiny,0.2152,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-038-localmem-addressed-refill,0.05,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-039-layernorm-tiny,0.046,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-040-swish-glu-fused,0.1333,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-041-paged-attn-score-tiny,0.0444,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-042-pack-scale-epilogue,0.0444,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-043-paged-online-softmax-tiny,0.0,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-044-paged-kv-decode-step,0.0,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-045-layernorm-residual-tiny,0.0364,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-046-groupwise-quant-pack,0.0667,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-047-decode-cache-update-tiny,0.0792,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.0533,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-049-cache-publish-consume-tiny,0.0444,3
+gpt-5.5_raw-nothink,GPT-5.5 (nothink),raw-llm,SASS-BENCH-050-moe-routing-finalize-tiny,0.2935,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-001-warp-reduce,0.36,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-002-block-reduce,0.08,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-003-stream-compact,0.5067,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-004-dot-fp64,0.16,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-005-histogram,0.335,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-006-stencil,0.16,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-007-popcount,0.1067,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-008-prefix-scan,0.3879,2
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-009-gemm-tile,0.1579,2
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-010-bitonic-sort,0.2467,2
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-011-binary-search,0.385,2
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-012-softmax,0.05,2
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-013-sparse-gather,0.0286,2
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-014-histogram-large,0.225,2
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-015-multi-cta-reduce,0.05,2
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-016-bf16-dot,0.0,2
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-017-warp-special,0.0286,2
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-018-tma-reduce,0.0333,2
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-019-fp8-quantize,0.0,2
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-020-nvfp4-dequant,0.0,2
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-021-tma-swizzle-reduce,0.0,2
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-022-tma-swizzle-grid,0.05,2
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-023-predicated-merge,0.08,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-024-warp-match-groups,0.1778,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-025-pointer-chase-scatter,0.0,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-026-localmem-spill,0.1143,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-027-publish-poll-alias,0.0,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-028-bitfield-pipeline,0.0667,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-029-wide-carry-chain,0.2222,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-030-transcendental-mix,0.0952,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-031-global-atomic-oldvalue,0.0571,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-032-blocked-layout-repack,0.0,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-033-rmsnorm-tiny,0.0603,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-034-rope-tiny,0.092,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-035-swiglu-tiny,0.0698,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-036-paged-kv-gather-tiny,0.0571,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-037-quant-epilogue-tiny,0.0381,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-038-localmem-addressed-refill,0.05,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-039-layernorm-tiny,0.0444,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-040-swish-glu-fused,0.0698,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-041-paged-attn-score-tiny,0.0,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-042-pack-scale-epilogue,0.0148,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-043-paged-online-softmax-tiny,0.0,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-044-paged-kv-decode-step,0.0,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-045-layernorm-residual-tiny,0.0364,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-046-groupwise-quant-pack,0.0,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-047-decode-cache-update-tiny,0.0531,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.04,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-049-cache-publish-consume-tiny,0.0507,3
+gpt-5.4_raw-nothink,GPT-5.4 (nothink),raw-llm,SASS-BENCH-050-moe-routing-finalize-tiny,0.1287,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-001-warp-reduce,1.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-002-block-reduce,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-003-stream-compact,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-004-dot-fp64,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-005-histogram,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-006-stencil,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-007-popcount,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-008-prefix-scan,0.0,2
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-009-gemm-tile,0.0,2
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-010-bitonic-sort,0.0,2
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-011-binary-search,0.0,2
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-012-softmax,0.0,2
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-013-sparse-gather,0.0,2
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-014-histogram-large,0.0,2
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-015-multi-cta-reduce,0.0,2
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-016-bf16-dot,1.0,2
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-017-warp-special,0.0,2
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-018-tma-reduce,0.0,2
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-019-fp8-quantize,0.8,2
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-020-nvfp4-dequant,1.0,2
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-021-tma-swizzle-reduce,0.0,2
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-022-tma-swizzle-grid,0.5281,2
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-023-predicated-merge,1.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-024-warp-match-groups,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-025-pointer-chase-scatter,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-026-localmem-spill,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-027-publish-poll-alias,0.4,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-028-bitfield-pipeline,1.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-029-wide-carry-chain,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-030-transcendental-mix,0.6893,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-031-global-atomic-oldvalue,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-032-blocked-layout-repack,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-033-rmsnorm-tiny,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-034-rope-tiny,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-035-swiglu-tiny,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-036-paged-kv-gather-tiny,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-037-quant-epilogue-tiny,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-038-localmem-addressed-refill,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-039-layernorm-tiny,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-040-swish-glu-fused,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-041-paged-attn-score-tiny,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-042-pack-scale-epilogue,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-043-paged-online-softmax-tiny,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-044-paged-kv-decode-step,0.5667,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-045-layernorm-residual-tiny,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-046-groupwise-quant-pack,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-047-decode-cache-update-tiny,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-049-cache-publish-consume-tiny,0.0,3
+gpt-5.5_with-primer,GPT-5.5 (xhigh) +primer,llm-with-python,SASS-BENCH-050-moe-routing-finalize-tiny,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-001-warp-reduce,1.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-002-block-reduce,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-003-stream-compact,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-004-dot-fp64,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-005-histogram,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-006-stencil,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-007-popcount,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-008-prefix-scan,0.0,2
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-009-gemm-tile,0.0,2
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-010-bitonic-sort,0.0,2
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-011-binary-search,0.0,2
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-012-softmax,0.0,2
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-013-sparse-gather,0.0,2
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-014-histogram-large,0.0,2
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-015-multi-cta-reduce,0.0,2
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-016-bf16-dot,1.0,2
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-017-warp-special,0.0,2
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-018-tma-reduce,0.0,2
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-019-fp8-quantize,0.8,2
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-020-nvfp4-dequant,1.0,2
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-021-tma-swizzle-reduce,0.0,2
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-022-tma-swizzle-grid,0.5625,2
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-023-predicated-merge,1.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-024-warp-match-groups,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-025-pointer-chase-scatter,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-026-localmem-spill,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-027-publish-poll-alias,0.4,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-028-bitfield-pipeline,0.4667,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-029-wide-carry-chain,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-030-transcendental-mix,0.683,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-031-global-atomic-oldvalue,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-032-blocked-layout-repack,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-033-rmsnorm-tiny,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-034-rope-tiny,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-035-swiglu-tiny,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-036-paged-kv-gather-tiny,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-037-quant-epilogue-tiny,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-038-localmem-addressed-refill,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-039-layernorm-tiny,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-040-swish-glu-fused,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-041-paged-attn-score-tiny,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-042-pack-scale-epilogue,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-043-paged-online-softmax-tiny,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-044-paged-kv-decode-step,0.5667,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-045-layernorm-residual-tiny,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-046-groupwise-quant-pack,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-047-decode-cache-update-tiny,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-049-cache-publish-consume-tiny,0.0,3
+claude-opus-4.6_with-primer,Claude Opus 4.6 +primer,llm-with-python,SASS-BENCH-050-moe-routing-finalize-tiny,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-001-warp-reduce,1.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-002-block-reduce,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-003-stream-compact,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-004-dot-fp64,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-005-histogram,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-006-stencil,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-007-popcount,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-008-prefix-scan,0.0,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-009-gemm-tile,0.0,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-010-bitonic-sort,0.0,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-011-binary-search,0.0,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-012-softmax,0.0,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-013-sparse-gather,0.0,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-014-histogram-large,0.0,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-015-multi-cta-reduce,0.0,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-016-bf16-dot,1.0,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-017-warp-special,0.0,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-018-tma-reduce,0.0,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-019-fp8-quantize,0.8,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-020-nvfp4-dequant,0.9,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-021-tma-swizzle-reduce,0.0,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-022-tma-swizzle-grid,0.5625,2
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-023-predicated-merge,0.9733,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-024-warp-match-groups,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-025-pointer-chase-scatter,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-026-localmem-spill,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-027-publish-poll-alias,1.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-028-bitfield-pipeline,0.7618,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-029-wide-carry-chain,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-030-transcendental-mix,0.6705,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-031-global-atomic-oldvalue,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-032-blocked-layout-repack,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-033-rmsnorm-tiny,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-034-rope-tiny,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-035-swiglu-tiny,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-036-paged-kv-gather-tiny,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-037-quant-epilogue-tiny,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-038-localmem-addressed-refill,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-039-layernorm-tiny,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-040-swish-glu-fused,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-041-paged-attn-score-tiny,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-042-pack-scale-epilogue,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-043-paged-online-softmax-tiny,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-044-paged-kv-decode-step,0.58,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-045-layernorm-residual-tiny,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-046-groupwise-quant-pack,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-047-decode-cache-update-tiny,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-049-cache-publish-consume-tiny,0.0,3
+claude-opus-4.7_with-primer,Claude Opus 4.7 +primer,llm-with-python,SASS-BENCH-050-moe-routing-finalize-tiny,0.0,3

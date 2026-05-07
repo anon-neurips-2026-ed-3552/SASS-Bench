@@ -1,0 +1,110 @@
+# Per [[ADR-0002]], [[ADR-0003]]: single source of truth for benchmark problem.
+
+[problem]
+id = "SASS-BENCH-009-gemm-tile"
+name = "Tiled matrix multiply with FP64 accumulation"
+description = "16x16 output via shared-memory tiled GEMM: FP32 inputs promoted to FP64 for accumulation, two tile passes with BAR.SYNC"
+
+[datagen]
+seed = 42
+target = "data"
+n = 16
+output_fn = "gemm_fp64"
+
+[[variants]]
+name = "positive"
+min = 1
+max = 10
+
+[[variants]]
+name = "signed"
+min = -10
+max = 10
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "C"
+arg_idx = 1
+n = 256
+bits = 64
+
+[[extract.probes]]
+instr = 33
+reg = "R24"
+
+[[extract.probes]]
+instr = 42
+reg = "R24"
+
+[[extract.probes]]
+instr = 42
+reg = "R25"
+
+[[extract.probes]]
+instr = 63
+reg = "R32"
+
+[[extract.probes]]
+instr = 63
+reg = "R33"
+
+[[extract.probes]]
+instr = 297
+reg = "R32"
+
+[[extract.probes]]
+instr = 297
+reg = "R33"
+
+[[extract.probes]]
+instr = 297
+reg = "R32"
+iteration = 1
+
+[[extract.probes]]
+instr = 297
+reg = "R33"
+iteration = 1
+
+[launch]
+grid = [1, 1, 1]
+block = [256, 1, 1]
+shared_mem_bytes = 0  # Statically allocated (2 × 16×16 × 4 = 2048 bytes)
+
+[[inputs]]
+name = "data"
+type = "float32*"
+
+[[inputs]]
+name = "C"
+type = "float64*"
+
+[[inputs]]
+name = "M"
+type = "int32"
+value = 16
+
+[[inputs]]
+name = "N"
+type = "int32"
+value = 16
+
+[[inputs]]
+name = "K"
+type = "int32"
+value = 32
+
+[expected_outputs.arrays.C]
+type = "float64"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["memory_hierarchy", "resource_pressure", "numeric_representation"]
+tags = ["shared_memory", "register_pressure", "mixed_precision"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

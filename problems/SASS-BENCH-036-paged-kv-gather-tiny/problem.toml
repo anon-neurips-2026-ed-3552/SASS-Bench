@@ -1,0 +1,89 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-036-paged-kv-gather-tiny"
+name = "Tiny paged KV gather"
+description = "A single warp performs a small paged KV-cache gather. Each lane resolves logical token -> logical page -> physical page -> slot, then loads a few key/value channels from the selected cache line and forms an output signature. Correct answers require following a realistic page-table addressing chain rather than a simple contiguous gather."
+
+[datagen]
+seed = 42
+target = "input"
+n = 296
+output_fn = "paged_kv_gather_tiny"
+
+[[variants]]
+name = "permuted_queries"
+
+[[variants]]
+name = "page_reuse"
+
+[[variants]]
+name = "staggered_pages"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 32
+bits = 32
+
+[[extract.probes]]
+instr = 7
+reg = "R2"
+
+[[extract.probes]]
+instr = 10
+reg = "R4"
+
+[[extract.probes]]
+instr = 14
+reg = "R9"
+
+[[extract.probes]]
+instr = 16
+reg = "R0"
+
+[[extract.probes]]
+instr = 17
+reg = "R8"
+
+[[extract.probes]]
+instr = 18
+reg = "R9"
+
+[[extract.probes]]
+instr = 24
+reg = "R9"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 296
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["addressing_layout"]
+tags = ["indirect_addressing", "shape_dependent_layout"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

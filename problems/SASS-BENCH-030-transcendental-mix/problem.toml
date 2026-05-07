@@ -1,0 +1,91 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-030-transcendental-mix"
+name = "Transcendental FP32 mix"
+description = "Each lane reads positive FP32 inputs, evaluates exp2/log2/rsqrt/reciprocal terms, combines them into one FP32 accumulator, and quantizes the result to int32. Correct answers require tracking special-function results and the surrounding arithmetic pipeline."
+
+[datagen]
+seed = 42
+target = "input"
+n = 64
+output_fn = "transcendental_mix"
+
+[[variants]]
+name = "smooth_positive"
+
+[[variants]]
+name = "wide_positive"
+
+[[variants]]
+name = "staggered_mix"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 32
+bits = 32
+
+[[extract.probes]]
+instr = 10
+reg = "R3"
+
+[[extract.probes]]
+instr = 11
+reg = "R0"
+
+[[extract.probes]]
+instr = 23
+reg = "R13"
+
+[[extract.probes]]
+instr = 33
+reg = "R3"
+
+[[extract.probes]]
+instr = 38
+reg = "R4"
+
+[[extract.probes]]
+instr = 69
+reg = "R3"
+
+[[extract.probes]]
+instr = 71
+reg = "R5"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "float*"
+
+[[inputs]]
+name = "output"
+type = "float32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 64
+
+[expected_outputs.arrays.output]
+type = "float32"
+# MUFU.EX2/MUFU.LG2/MUFU.RSQ/MUFU.RCP — faithful rounding, ±1 ULP. Per [[ADR-0010]].
+ulp_tolerance = 1
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["numeric_representation", "special_math"]
+tags = ["mixed_precision", "transcendentals"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

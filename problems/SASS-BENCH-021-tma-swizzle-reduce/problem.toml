@@ -1,0 +1,92 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-021-tma-swizzle-reduce"
+name = "TMA swizzled shared-memory read groups"
+description = "Tensor Memory Accelerator cp.async.bulk.tensor.2d loads an 8x32 int32 tile into shared memory with CU_TENSOR_MAP_SWIZZLE_128B. Threads then perform two disjoint linear shared-memory read groups per row, so correct checkpoints and outputs require understanding the swizzled shared-memory layout rather than only the row-start values."
+
+[datagen]
+seed = 42
+target = "data"
+n = 256
+output_fn = "tma_swizzle_rows"
+
+[[variants]]
+name = "coded_rows"
+pattern = "coded_rows"
+
+[[variants]]
+name = "signed_blocks"
+pattern = "signed_blocks"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 16
+bits = 32
+
+[[extract.probes]]
+instr = 53
+reg = "R0"
+
+[[extract.probes]]
+instr = 61
+reg = "R0"
+
+[[extract.probes]]
+instr = 62
+reg = "R4"
+
+[[extract.probes]]
+instr = 65
+reg = "R6"
+
+[[extract.probes]]
+instr = 68
+reg = "R11"
+
+[[extract.probes]]
+instr = 72
+reg = "R7"
+
+[[extract.probes]]
+instr = 73
+reg = "R10"
+
+[[extract.probes]]
+instr = 75
+reg = "R9"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "data"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 256
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["memory_hierarchy", "asynchronous_pipeline", "addressing_layout"]
+tags = ["shared_memory", "tma_async_copy", "mbarrier", "shared_memory_swizzle", "noncontiguous_shared_access"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

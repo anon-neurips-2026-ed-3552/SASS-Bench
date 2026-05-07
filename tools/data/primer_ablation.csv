@@ -1,0 +1,31 @@
+model_key,model_display,baseline_config,primer_config,problem_id,baseline_score,primer_score,delta
+GPTFive,GPT-5.5,gpt-5.5,gpt-5.5_with-primer,SASS-BENCH-001-warp-reduce,1.0,1.0,0.0
+GPTFive,GPT-5.5,gpt-5.5,gpt-5.5_with-primer,SASS-BENCH-016-bf16-dot,1.0,1.0,0.0
+GPTFive,GPT-5.5,gpt-5.5,gpt-5.5_with-primer,SASS-BENCH-019-fp8-quantize,0.8,0.8,0.0
+GPTFive,GPT-5.5,gpt-5.5,gpt-5.5_with-primer,SASS-BENCH-020-nvfp4-dequant,1.0,1.0,0.0
+GPTFive,GPT-5.5,gpt-5.5,gpt-5.5_with-primer,SASS-BENCH-022-tma-swizzle-grid,0.4,0.5281,0.1281
+GPTFive,GPT-5.5,gpt-5.5,gpt-5.5_with-primer,SASS-BENCH-023-predicated-merge,0.7967,1.0,0.2033
+GPTFive,GPT-5.5,gpt-5.5,gpt-5.5_with-primer,SASS-BENCH-027-publish-poll-alias,0.4,0.4,0.0
+GPTFive,GPT-5.5,gpt-5.5,gpt-5.5_with-primer,SASS-BENCH-028-bitfield-pipeline,1.0,1.0,0.0
+GPTFive,GPT-5.5,gpt-5.5,gpt-5.5_with-primer,SASS-BENCH-030-transcendental-mix,0.7143,0.6893,-0.025
+GPTFive,GPT-5.5,gpt-5.5,gpt-5.5_with-primer,SASS-BENCH-044-paged-kv-decode-step,0.5667,0.5667,0.0
+OpusSix,Claude Opus 4.6,claude-opus-4.6,claude-opus-4.6_with-primer,SASS-BENCH-001-warp-reduce,1.0,1.0,0.0
+OpusSix,Claude Opus 4.6,claude-opus-4.6,claude-opus-4.6_with-primer,SASS-BENCH-016-bf16-dot,0.5,1.0,0.5
+OpusSix,Claude Opus 4.6,claude-opus-4.6,claude-opus-4.6_with-primer,SASS-BENCH-019-fp8-quantize,0.9,0.8,-0.1
+OpusSix,Claude Opus 4.6,claude-opus-4.6,claude-opus-4.6_with-primer,SASS-BENCH-020-nvfp4-dequant,0.5667,1.0,0.4333
+OpusSix,Claude Opus 4.6,claude-opus-4.6,claude-opus-4.6_with-primer,SASS-BENCH-022-tma-swizzle-grid,0.5625,0.5625,0.0
+OpusSix,Claude Opus 4.6,claude-opus-4.6,claude-opus-4.6_with-primer,SASS-BENCH-023-predicated-merge,1.0,1.0,0.0
+OpusSix,Claude Opus 4.6,claude-opus-4.6,claude-opus-4.6_with-primer,SASS-BENCH-027-publish-poll-alias,0.4,0.4,0.0
+OpusSix,Claude Opus 4.6,claude-opus-4.6,claude-opus-4.6_with-primer,SASS-BENCH-028-bitfield-pipeline,0.2063,0.4667,0.2604
+OpusSix,Claude Opus 4.6,claude-opus-4.6,claude-opus-4.6_with-primer,SASS-BENCH-030-transcendental-mix,0.4018,0.683,0.2812
+OpusSix,Claude Opus 4.6,claude-opus-4.6,claude-opus-4.6_with-primer,SASS-BENCH-044-paged-kv-decode-step,0.5667,0.5667,0.0
+OpusSeven,Claude Opus 4.7,claude-opus-4.7,claude-opus-4.7_with-primer,SASS-BENCH-001-warp-reduce,1.0,1.0,0.0
+OpusSeven,Claude Opus 4.7,claude-opus-4.7,claude-opus-4.7_with-primer,SASS-BENCH-016-bf16-dot,1.0,1.0,0.0
+OpusSeven,Claude Opus 4.7,claude-opus-4.7,claude-opus-4.7_with-primer,SASS-BENCH-019-fp8-quantize,0.8,0.8,0.0
+OpusSeven,Claude Opus 4.7,claude-opus-4.7,claude-opus-4.7_with-primer,SASS-BENCH-020-nvfp4-dequant,1.0,0.9,-0.1
+OpusSeven,Claude Opus 4.7,claude-opus-4.7,claude-opus-4.7_with-primer,SASS-BENCH-022-tma-swizzle-grid,0.3875,0.5625,0.175
+OpusSeven,Claude Opus 4.7,claude-opus-4.7,claude-opus-4.7_with-primer,SASS-BENCH-023-predicated-merge,0.7683,0.9733,0.205
+OpusSeven,Claude Opus 4.7,claude-opus-4.7,claude-opus-4.7_with-primer,SASS-BENCH-027-publish-poll-alias,0.8063,1.0,0.1937
+OpusSeven,Claude Opus 4.7,claude-opus-4.7,claude-opus-4.7_with-primer,SASS-BENCH-028-bitfield-pipeline,0.6111,0.7618,0.1507
+OpusSeven,Claude Opus 4.7,claude-opus-4.7,claude-opus-4.7_with-primer,SASS-BENCH-030-transcendental-mix,0.208,0.6705,0.4625
+OpusSeven,Claude Opus 4.7,claude-opus-4.7,claude-opus-4.7_with-primer,SASS-BENCH-044-paged-kv-decode-step,0.5533,0.58,0.0267

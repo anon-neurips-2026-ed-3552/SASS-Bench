@@ -1,0 +1,151 @@
+label,raw_config,tool_config,problem_id,raw_score,tool_score,delta
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-001-warp-reduce,0.36,1.0,0.64
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-002-block-reduce,0.08,1.0,0.92
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-003-stream-compact,0.7867,1.0,0.2133
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-004-dot-fp64,0.1867,1.0,0.8133
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-005-histogram,0.3083,0.92,0.6117
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-006-stencil,0.16,1.0,0.84
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-007-popcount,0.1067,1.0,0.8933
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-008-prefix-scan,0.4273,1.0,0.5727
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-009-gemm-tile,0.1778,1.0,0.8222
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-010-bitonic-sort,0.517,1.0,0.483
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-011-binary-search,0.2851,0.9016,0.6165
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-012-softmax,0.05,0.6492,0.5992
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-013-sparse-gather,0.0286,1.0,0.9714
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-014-histogram-large,0.225,1.0,0.775
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-015-multi-cta-reduce,0.05,1.0,0.95
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-016-bf16-dot,0.0,1.0,1.0
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-017-warp-special,0.0571,1.0,0.9429
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-018-tma-reduce,0.0667,1.0,0.9333
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-019-fp8-quantize,0.0,0.8,0.8
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-020-nvfp4-dequant,0.0,1.0,1.0
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-021-tma-swizzle-reduce,0.075,1.0,0.925
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-022-tma-swizzle-grid,0.075,0.4,0.325
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-023-predicated-merge,0.08,0.7967,0.7167
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-024-warp-match-groups,0.2667,1.0,0.7333
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-025-pointer-chase-scatter,0.0,1.0,1.0
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-026-localmem-spill,0.1143,1.0,0.8857
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-027-publish-poll-alias,0.2667,0.4,0.1333
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-028-bitfield-pipeline,0.0889,1.0,0.9111
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-029-wide-carry-chain,0.1778,1.0,0.8222
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-030-transcendental-mix,0.1143,0.7143,0.6
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-031-global-atomic-oldvalue,0.0571,0.5429,0.4858
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-032-blocked-layout-repack,0.0667,0.9333,0.8666
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-033-rmsnorm-tiny,0.0934,0.5557,0.4623
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-034-rope-tiny,0.0889,0.7156,0.6267
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-035-swiglu-tiny,0.092,0.449,0.357
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-036-paged-kv-gather-tiny,0.0571,1.0,0.9429
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-037-quant-epilogue-tiny,0.2152,1.0,0.7848
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-038-localmem-addressed-refill,0.05,0.85,0.8
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-039-layernorm-tiny,0.046,0.8556,0.8096
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-040-swish-glu-fused,0.1333,0.85,0.7167
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-041-paged-attn-score-tiny,0.0444,0.4775,0.4331
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-042-pack-scale-epilogue,0.0444,1.0,0.9556
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-043-paged-online-softmax-tiny,0.0,0.6096,0.6096
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-044-paged-kv-decode-step,0.0,0.5667,0.5667
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-045-layernorm-residual-tiny,0.0364,0.4847,0.4483
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-046-groupwise-quant-pack,0.0667,0.7833,0.7166
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-047-decode-cache-update-tiny,0.0792,0.95,0.8708
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.0533,1.0,0.9467
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-049-cache-publish-consume-tiny,0.0444,0.7259,0.6815
+GPT-5.5,gpt-5.5_raw-nothink,gpt-5.5,SASS-BENCH-050-moe-routing-finalize-tiny,0.2935,1.0,0.7065
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-001-warp-reduce,1.0,1.0,0.0
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-002-block-reduce,0.6933,1.0,0.3067
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-003-stream-compact,1.0,1.0,0.0
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-004-dot-fp64,0.4667,1.0,0.5333
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-005-histogram,0.6417,0.92,0.2783
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-006-stencil,0.0533,1.0,0.9467
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-007-popcount,0.6933,1.0,0.3067
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-008-prefix-scan,1.0,1.0,0.0
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-009-gemm-tile,0.3111,1.0,0.6889
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-010-bitonic-sort,0.7619,1.0,0.2381
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-011-binary-search,0.7634,0.9016,0.1382
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-012-softmax,0.1,0.6492,0.5492
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-013-sparse-gather,1.0,1.0,0.0
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-014-histogram-large,0.5107,1.0,0.4893
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-015-multi-cta-reduce,1.0,1.0,0.0
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-016-bf16-dot,0.0,1.0,1.0
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-017-warp-special,1.0,1.0,0.0
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-018-tma-reduce,1.0,1.0,0.0
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-019-fp8-quantize,0.3333,0.8,0.4667
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-020-nvfp4-dequant,0.5,1.0,0.5
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-021-tma-swizzle-reduce,0.4187,1.0,0.5813
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-022-tma-swizzle-grid,0.6,0.4,-0.2
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-023-predicated-merge,1.0,0.7967,-0.2033
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-024-warp-match-groups,1.0,1.0,0.0
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-025-pointer-chase-scatter,1.0,1.0,0.0
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-026-localmem-spill,1.0,1.0,0.0
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-027-publish-poll-alias,0.4,0.4,0.0
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-028-bitfield-pipeline,0.2972,1.0,0.7028
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-029-wide-carry-chain,0.2698,1.0,0.7302
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-030-transcendental-mix,0.1143,0.7143,0.6
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-031-global-atomic-oldvalue,0.2238,0.5429,0.3191
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-032-blocked-layout-repack,0.8833,0.9333,0.05
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-033-rmsnorm-tiny,0.5092,0.5557,0.0465
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-034-rope-tiny,0.2396,0.7156,0.476
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-035-swiglu-tiny,0.2052,0.449,0.2438
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-036-paged-kv-gather-tiny,1.0,1.0,0.0
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-037-quant-epilogue-tiny,0.6348,1.0,0.3652
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-038-localmem-addressed-refill,0.5167,0.85,0.3333
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-039-layernorm-tiny,0.2249,0.8556,0.6307
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-040-swish-glu-fused,0.2125,0.85,0.6375
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-041-paged-attn-score-tiny,0.1333,0.4775,0.3442
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-042-pack-scale-epilogue,0.3694,1.0,0.6306
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-043-paged-online-softmax-tiny,0.0533,0.6096,0.5563
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-044-paged-kv-decode-step,0.1067,0.5667,0.46
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-045-layernorm-residual-tiny,0.0242,0.4847,0.4605
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-046-groupwise-quant-pack,0.45,0.7833,0.3333
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-047-decode-cache-update-tiny,0.95,0.95,0.0
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.12,1.0,0.88
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-049-cache-publish-consume-tiny,0.7704,0.7259,-0.0445
+GPT-5.5 (default reasoning),gpt-5.5_raw-think,gpt-5.5,SASS-BENCH-050-moe-routing-finalize-tiny,0.9259,1.0,0.0741
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-001-warp-reduce,0.36,1.0,0.64
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-002-block-reduce,0.08,1.0,0.92
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-003-stream-compact,0.5067,1.0,0.4933
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-004-dot-fp64,0.16,1.0,0.84
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-005-histogram,0.335,0.9733,0.6383
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-006-stencil,0.16,1.0,0.84
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-007-popcount,0.1067,1.0,0.8933
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-008-prefix-scan,0.3879,1.0,0.6121
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-009-gemm-tile,0.1579,1.0,0.8421
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-010-bitonic-sort,0.2467,1.0,0.7533
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-011-binary-search,0.385,1.0,0.615
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-012-softmax,0.05,0.6492,0.5992
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-013-sparse-gather,0.0286,1.0,0.9714
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-014-histogram-large,0.225,1.0,0.775
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-015-multi-cta-reduce,0.05,1.0,0.95
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-016-bf16-dot,0.0,1.0,1.0
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-017-warp-special,0.0286,1.0,0.9714
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-018-tma-reduce,0.0333,1.0,0.9667
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-019-fp8-quantize,0.0,0.8,0.8
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-020-nvfp4-dequant,0.0,1.0,1.0
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-021-tma-swizzle-reduce,0.0,1.0,1.0
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-022-tma-swizzle-grid,0.05,0.4,0.35
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-023-predicated-merge,0.08,1.0,0.92
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-024-warp-match-groups,0.1778,1.0,0.8222
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-025-pointer-chase-scatter,0.0,1.0,1.0
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-026-localmem-spill,0.1143,1.0,0.8857
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-027-publish-poll-alias,0.0,0.4,0.4
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-028-bitfield-pipeline,0.0667,0.4889,0.4222
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-029-wide-carry-chain,0.2222,1.0,0.7778
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-030-transcendental-mix,0.0952,0.658,0.5628
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-031-global-atomic-oldvalue,0.0571,0.3119,0.2548
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-032-blocked-layout-repack,0.0,0.7111,0.7111
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-033-rmsnorm-tiny,0.0603,0.6335,0.5732
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-034-rope-tiny,0.092,0.7156,0.6236
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-035-swiglu-tiny,0.0698,0.449,0.3792
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-036-paged-kv-gather-tiny,0.0571,1.0,0.9429
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-037-quant-epilogue-tiny,0.0381,0.4848,0.4467
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-038-localmem-addressed-refill,0.05,0.35,0.3
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-039-layernorm-tiny,0.0444,0.5111,0.4667
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-040-swish-glu-fused,0.0698,0.4406,0.3708
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-041-paged-attn-score-tiny,0.0,0.4752,0.4752
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-042-pack-scale-epilogue,0.0148,0.4972,0.4824
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-043-paged-online-softmax-tiny,0.0,0.6096,0.6096
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-044-paged-kv-decode-step,0.0,0.2967,0.2967
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-045-layernorm-residual-tiny,0.0364,0.5359,0.4995
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-046-groupwise-quant-pack,0.0,0.2833,0.2833
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-047-decode-cache-update-tiny,0.0531,0.9083,0.8552
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-048-splitk-workspace-finalize-tiny,0.04,0.29,0.25
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-049-cache-publish-consume-tiny,0.0507,1.0,0.9493
+GPT-5.4,gpt-5.4_raw-nothink,gpt-5.4,SASS-BENCH-050-moe-routing-finalize-tiny,0.1287,1.0,0.8713

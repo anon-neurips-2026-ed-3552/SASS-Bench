@@ -1,0 +1,26 @@
+# Public reference config for SASS-Bench `gemini-3.1-pro` run.
+#
+# Replace `<PROVIDER_BASE_URL>` placeholders with your endpoint URL,
+# and ensure the corresponding `<PROVIDER>_API_KEY` environment
+# variable is set. Adjust `backend` if your provider's API protocol
+# differs from the one assumed here.
+
+[model]
+name = "gemini-3.1-pro-preview"
+backend = "openai"
+base_url = "<GOOGLE_BASE_URL>"
+api_key_env = "GOOGLE_API_KEY"
+context_window = 1048576
+
+[model.params]
+temperature = 0.0
+max_tokens = 64000
+reasoning_effort = "high"
+
+[run]
+condition = "llm-with-python"
+corpus_dir = "problems"
+ground_truth_dir = "problems"
+output_dir = "results/gemini-3.1-pro"
+max_turns = 64
+tool_timeout_seconds = 30

@@ -1,0 +1,25 @@
+# Public reference config for SASS-Bench `mimo-2.5-pro` run.
+#
+# Replace `<PROVIDER_BASE_URL>` placeholders with your endpoint URL,
+# and ensure the corresponding `<PROVIDER>_API_KEY` environment
+# variable is set. Adjust `backend` if your provider's API protocol
+# differs from the one assumed here.
+
+[model]
+name = "mimo-v2.5-pro"
+backend = "openai"
+base_url = "<MIMO_BASE_URL>"
+api_key_env = "MIMO_API_KEY"
+context_window = 1048576
+
+[model.params]
+max_tokens = 64000
+reasoning_effort = "high"
+
+[run]
+condition = "llm-with-python"
+corpus_dir = "problems"
+ground_truth_dir = "problems"
+output_dir = "results/mimo-2.5-pro"
+max_turns = 64
+tool_timeout_seconds = 30

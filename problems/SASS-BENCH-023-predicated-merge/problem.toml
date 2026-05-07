@@ -1,0 +1,83 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-023-predicated-merge"
+name = "Predicated multi-path merge"
+description = "A single warp takes three data-dependent integer paths (negative, even, odd), then converges into a shared post-merge stage that uses warp shuffle plus lane-dependent arithmetic. Correct answers require tracking divergent path-local state through the merge."
+
+[datagen]
+seed = 42
+target = "input"
+n = 32
+output_fn = "predicated_merge"
+
+[[variants]]
+name = "balanced_paths"
+
+[[variants]]
+name = "skewed_paths"
+
+[[variants]]
+name = "signed_mix"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 32
+bits = 32
+
+[[extract.probes]]
+instr = 8
+reg = "R2"
+
+[[extract.probes]]
+instr = 26
+reg = "R0"
+point = "before"
+
+[[extract.probes]]
+instr = 26
+reg = "R5"
+
+[[extract.probes]]
+instr = 31
+reg = "R4"
+
+[[extract.probes]]
+instr = 35
+reg = "R5"
+point = "before"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 32
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["control_flow", "parallel_coordination", "numeric_representation"]
+tags = ["control_flow_divergence", "warp_primitives", "bit_manipulation"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

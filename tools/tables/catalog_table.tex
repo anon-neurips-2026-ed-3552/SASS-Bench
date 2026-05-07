@@ -1,0 +1,63 @@
+\begin{longtable}{rp{4.3cm}ccccc}
+\caption{SASS-Bench per-problem catalog. \textbf{Fam}: family --- SIMT (classical), Num (specialized numerics), TMA (address swizzles), Addr (address generation), CTA (multi-CTA coordination), Inf (inference microkernels). \textbf{\#I}, \textbf{\#CP}, \textbf{\#V}: per-variant SASS instruction count, checkpoint count, and number of variants. \textbf{Grid}, \textbf{Block}: launch configuration.}\\
+\label{tab:catalog}\\
+\toprule
+ID & Name & Fam & \#I & \#CP & \#V & Grid$\times$Block \\
+\midrule
+\endfirsthead
+\toprule
+ID & Name & Fam & \#I & \#CP & \#V & Grid$\times$Block \\
+\midrule
+\endhead
+001 & warp-reduce & SIMT & 40 & 10 & 3 & 1$\times$32 \\
+002 & block-reduce & SIMT & 48 & 5 & 3 & 1$\times$256 \\
+003 & stream-compact & SIMT & 40 & 5 & 3 & 1$\times$32 \\
+004 & dot-fp64 & SIMT & 64 & 10 & 3 & 1$\times$32 \\
+005 & histogram & SIMT & 64 & 5 & 3 & 1$\times$256 \\
+006 & stencil & SIMT & 72 & 5 & 3 & 1$\times$256 \\
+007 & popcount & SIMT & 56 & 5 & 3 & 1$\times$32 \\
+008 & prefix-scan & SIMT & 104 & 8 & 2 & 1$\times$256 \\
+009 & gemm-tile & SIMT & 320 & 9 & 2 & 1$\times$256 \\
+010 & bitonic-sort & SIMT & 848 & 8 & 2 & 1$\times$256 \\
+011 & binary-search & SIMT & 64 & 7 & 2 & 1$\times$256 \\
+012 & softmax & SIMT & 256 & 8 & 2 & 1$\times$256 \\
+013 & sparse-gather & Addr & 64 & 7 & 2 & 1$\times$256 \\
+014 & histogram-large & SIMT & 208 & 7 & 2 & 4$\times$256 \\
+015 & multi-cta-reduce & CTA & 112 & 8 & 2 & 2$\times$256 \\
+016 & bf16-dot & Num & 328 & 6 & 2 & 1$\times$32 \\
+017 & warp-special & SIMT & 224 & 7 & 2 & 1$\times$160 \\
+018 & tma-reduce & TMA & 96 & 6 & 2 & 1$\times$256 \\
+019 & fp8-quantize & Num & 288 & 6 & 2 & 1$\times$32 \\
+020 & nvfp4-dequant & Num & 304 & 6 & 2 & 1$\times$32 \\
+021 & tma-swizzle-reduce & TMA & 96 & 8 & 2 & 1$\times$32 \\
+022 & tma-swizzle-grid & TMA & 96 & 8 & 2 & 1$\times$32 \\
+023 & predicated-merge & SIMT & 48 & 5 & 3 & 1$\times$32 \\
+024 & warp-match-groups & SIMT & 176 & 6 & 3 & 1$\times$32 \\
+025 & pointer-chase-scatter & Addr & 32 & 6 & 3 & 1$\times$32 \\
+026 & localmem-spill & Addr & 128 & 7 & 3 & 1$\times$32 \\
+027 & publish-poll-alias & CTA & 64 & 2 & 3 & 2$\times$32 \\
+028 & bitfield-pipeline & SIMT & 40 & 6 & 3 & 1$\times$32 \\
+029 & wide-carry-chain & Num & 56 & 6 & 3 & 1$\times$32 \\
+030 & transcendental-mix & Num & 184 & 7 & 3 & 1$\times$32 \\
+031 & global-atomic-oldvalue & CTA & 88 & 7 & 3 & 2$\times$32 \\
+032 & blocked-layout-repack & TMA & 48 & 6 & 3 & 1$\times$32 \\
+033 & rmsnorm-tiny & Inf & 192 & 7 & 3 & 1$\times$128 \\
+034 & rope-tiny & Inf & 40 & 6 & 3 & 1$\times$32 \\
+035 & swiglu-tiny & Inf & 104 & 6 & 3 & 1$\times$64 \\
+036 & paged-kv-gather-tiny & Addr & 40 & 7 & 3 & 1$\times$32 \\
+037 & quant-epilogue-tiny & Inf & 32 & 7 & 3 & 1$\times$32 \\
+038 & localmem-addressed-refill & Addr & 56 & 8 & 3 & 1$\times$32 \\
+039 & layernorm-tiny & Inf & 240 & 9 & 3 & 1$\times$128 \\
+040 & swish-glu-fused & Inf & 120 & 8 & 3 & 1$\times$64 \\
+041 & paged-attn-score-tiny & Inf & 56 & 9 & 3 & 1$\times$32 \\
+042 & pack-scale-epilogue & Inf & 64 & 9 & 3 & 1$\times$8 \\
+043 & paged-online-softmax-tiny & Inf & 192 & 10 & 3 & 1$\times$32 \\
+044 & paged-kv-decode-step & Inf & 320 & 10 & 3 & 1$\times$32 \\
+045 & layernorm-residual-tiny & Inf & 240 & 11 & 3 & 1$\times$128 \\
+046 & groupwise-quant-pack & Inf & 208 & 8 & 3 & 1$\times$4 \\
+047 & decode-cache-update-tiny & Inf & 64 & 8 & 3 & 1$\times$32 \\
+048 & splitk-workspace-finalize-tiny & Inf & 144 & 10 & 3 & 3$\times$32 \\
+049 & cache-publish-consume-tiny & CTA & 112 & 9 & 3 & 2$\times$32 \\
+050 & moe-routing-finalize-tiny & Inf & 96 & 9 & 3 & 3$\times$32 \\
+\bottomrule
+\end{longtable}

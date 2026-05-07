@@ -1,0 +1,98 @@
+# Per [[ADR-0002]], [[ADR-0003]]: single source of truth for benchmark problem.
+
+[problem]
+id = "SASS-BENCH-013-sparse-gather"
+name = "Sparse gather with indirect addressing and warp reduction"
+description = "Gather values from a data array via an index array (indirect LDG), then sum via SHFL.XOR warp butterfly reduction + cross-warp reduction"
+
+[datagen]
+seed = 42
+target = "data"
+n = 1024
+output_fn = "sparse_gather"
+
+[[variants]]
+name = "uniform"
+data_min = 1
+data_max = 100
+idx_spread = 1024
+
+[[variants]]
+name = "clustered"
+data_min = 1
+data_max = 100
+idx_spread = 64
+
+[extract]
+target_warp = -1
+# Note: [[extract.outputs]] intentionally omitted. This kernel binary calls exit()
+# from a worker thread before cudaMemcpy can complete in the NVBit is_exit callback.
+# The output is a single integer sum (exact integer arithmetic), so the Python
+# reference in variant.json is authoritative ground truth. Per [[RFC-0001:C-OUTPUT-CAPTURE]].
+
+[[extract.probes]]
+instr = 12
+reg = "R3"
+
+[[extract.probes]]
+instr = 17
+reg = "R0"
+
+[[extract.probes]]
+instr = 25
+reg = "R4"
+
+[[extract.probes]]
+instr = 29
+reg = "R7"
+
+[[extract.probes]]
+instr = 35
+reg = "R9"
+
+[[extract.probes]]
+instr = 44
+reg = "R5"
+
+[[extract.probes]]
+instr = 50
+reg = "R7"
+
+[launch]
+grid = [1, 1, 1]
+block = [256, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "data"
+type = "int32*"
+
+[[inputs]]
+name = "partial_sums"
+type = "int32*"
+
+[[inputs]]
+name = "n_data"
+type = "int32"
+value = 1024
+
+[[inputs]]
+name = "n_indices"
+type = "int32"
+value = 256
+
+[[inputs]]
+name = "total"
+type = "int32*"
+
+[expected_outputs.arrays.total]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["parallel_coordination", "resource_pressure"]
+tags = ["warp_primitives", "register_pressure"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

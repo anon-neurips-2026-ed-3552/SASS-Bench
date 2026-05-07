@@ -1,0 +1,93 @@
+# Per [[ADR-0002]], [[ADR-0003]]: single source of truth for benchmark problem.
+
+[problem]
+id = "SASS-BENCH-005-histogram"
+name = "Shared-memory histogram with atomics"
+description = "16-bin histogram via shared-memory atomicAdd with BAR.SYNC barriers across 8 warps"
+
+[datagen]
+seed = 42
+target = "data"
+n = 256
+output_fn = "histogram"
+agent_script = true
+
+[[variants]]
+name = "uniform"
+min = 0
+max = 255
+
+[[variants]]
+name = "concentrated"
+min = 0
+max = 3
+
+[[variants]]
+name = "sparse"
+min = 0
+max = 15
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "bins"
+arg_idx = 1
+n = 16
+bits = 32
+
+[[extract.probes]]
+instr = 17
+reg = "R2"
+
+[[extract.probes]]
+instr = 22
+reg = "R5"
+
+[[extract.probes]]
+instr = 30
+reg = "R3"
+
+[[extract.probes]]
+instr = 39
+reg = "R3"
+
+[[extract.probes]]
+instr = 44
+reg = "R5"
+
+[launch]
+grid = [1, 1, 1]
+block = [256, 1, 1]
+shared_mem_bytes = 0  # Statically allocated (64 bytes = 16 × int32)
+
+[[inputs]]
+name = "data"
+type = "int32*"
+
+[[inputs]]
+name = "bins"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 256
+
+[[inputs]]
+name = "num_bins"
+type = "int32"
+value = 16
+
+[expected_outputs.arrays.bins]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["memory_hierarchy", "parallel_coordination", "control_flow"]
+tags = ["shared_memory", "multi_warp_coordination", "control_flow_divergence"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

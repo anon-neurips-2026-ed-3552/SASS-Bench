@@ -1,0 +1,93 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-038-localmem-addressed-refill"
+name = "Local-memory addressed refill"
+description = "A single warp writes per-thread values into local-memory slots, then refills from data-dependent local indices and combines the refilled values into a final signature. Correct answers require following local-memory slot lifetimes and index-driven reloads rather than a simple spill/reload chain."
+
+[datagen]
+seed = 42
+target = "input"
+n = 64
+output_fn = "localmem_addressed_refill"
+
+[[variants]]
+name = "ascending"
+
+[[variants]]
+name = "xor_mix"
+
+[[variants]]
+name = "signed_offsets"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 32
+bits = 32
+
+[[extract.probes]]
+instr = 7
+reg = "R3"
+
+[[extract.probes]]
+instr = 8
+reg = "R0"
+
+[[extract.probes]]
+instr = 10
+reg = "R0"
+
+[[extract.probes]]
+instr = 19
+reg = "R5"
+
+[[extract.probes]]
+instr = 21
+reg = "R3"
+
+[[extract.probes]]
+instr = 26
+reg = "R3"
+
+[[extract.probes]]
+instr = 27
+reg = "R5"
+
+[[extract.probes]]
+instr = 30
+reg = "R0"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 64
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["resource_pressure", "memory_hierarchy", "addressing_layout"]
+tags = ["register_pressure", "local_memory", "indirect_addressing"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

@@ -1,0 +1,88 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-016-bf16-dot"
+name = "BF16 packed dot product"
+description = "Dot product via F2FP.F32.BF16 conversion, HFMA2 packed BF16 multiply, FP32 accumulation, SHFL.XOR warp reduction"
+
+[datagen]
+seed = 42
+target = "data"
+n = 64
+output_fn = "bf16_dot"
+
+[[variants]]
+name = "positive"
+min = 0.0
+max = 10.0
+
+[[variants]]
+name = "signed"
+min = -10.0
+max = 10.0
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+# Kernel signature: bf16_dot(const float *a, const float *b, float *result, int n)
+# → result is kernel-param index 2 (a=0, b=1, result=2, n=3).
+[[extract.outputs]]
+name = "result"
+arg_idx = 2
+n = 1
+bits = 32
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "data"
+type = "float32*"
+
+[[inputs]]
+name = "result"
+type = "float32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 64
+
+[expected_outputs.arrays.result]
+type = "float32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["numeric_representation", "parallel_coordination"]
+tags = ["mixed_precision", "warp_primitives"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"
+
+[[extract.probes]]
+instr = 293
+reg = "R0"
+
+[[extract.probes]]
+instr = 295
+reg = "R0"
+
+[[extract.probes]]
+instr = 296
+reg = "R2"
+
+[[extract.probes]]
+instr = 300
+reg = "R10"
+
+[[extract.probes]]
+instr = 301
+reg = "R5"
+
+[[extract.probes]]
+instr = 313
+reg = "R9"

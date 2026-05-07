@@ -1,0 +1,93 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-046-groupwise-quant-pack"
+name = "Groupwise quant pack"
+description = "A small activation-quantization epilogue computes per-group min/max statistics on FP32 accumulators, derives an affine u4 quantizer inside the kernel, and packs eight quantized values into one 32-bit word. Correct answers require tracking group statistics, derived quantization parameters, saturation, and packing."
+
+[datagen]
+seed = 42
+target = "input"
+n = 32
+output_fn = "groupwise_quant_pack"
+
+[[variants]]
+name = "smooth"
+
+[[variants]]
+name = "clipped"
+
+[[variants]]
+name = "signed_mix"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 4
+bits = 32
+
+[[extract.probes]]
+instr = 8
+reg = "R9"
+
+[[extract.probes]]
+instr = 31
+reg = "R11"
+
+[[extract.probes]]
+instr = 32
+reg = "R0"
+
+[[extract.probes]]
+instr = 41
+reg = "R0"
+
+[[extract.probes]]
+instr = 48
+reg = "R8"
+
+[[extract.probes]]
+instr = 54
+reg = "R8"
+
+[[extract.probes]]
+instr = 80
+reg = "R7"
+
+[[extract.probes]]
+instr = 92
+reg = "R3"
+
+[launch]
+grid = [1, 1, 1]
+block = [4, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "float*"
+
+[[inputs]]
+name = "output"
+type = "uint32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 32
+
+[expected_outputs.arrays.output]
+type = "uint32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["numeric_representation"]
+tags = ["mixed_precision", "bit_manipulation"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

@@ -1,0 +1,97 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-042-pack-scale-epilogue"
+name = "Pack-scale epilogue"
+description = "A small epilogue kernel applies per-block scales and per-lane biases to FP32 accumulators, quantizes to signed 4-bit values with clamping, and packs four nibbles into one 32-bit output word. Correct answers require following scale selection, quantization, saturation, and bit packing together."
+
+[datagen]
+seed = 42
+target = "input"
+n = 72
+output_fn = "pack_scale_epilogue"
+
+[[variants]]
+name = "smooth"
+
+[[variants]]
+name = "clamp_pack"
+
+[[variants]]
+name = "signed_mix"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 8
+bits = 32
+
+[[extract.probes]]
+instr = 9
+reg = "R2"
+
+[[extract.probes]]
+instr = 18
+reg = "R6"
+
+[[extract.probes]]
+instr = 20
+reg = "R7"
+
+[[extract.probes]]
+instr = 23
+reg = "R8"
+
+[[extract.probes]]
+instr = 25
+reg = "R10"
+
+[[extract.probes]]
+instr = 27
+reg = "R4"
+
+[[extract.probes]]
+instr = 32
+reg = "R4"
+
+[[extract.probes]]
+instr = 40
+reg = "R4"
+
+[[extract.probes]]
+instr = 46
+reg = "R7"
+
+[launch]
+grid = [1, 1, 1]
+block = [8, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "float*"
+
+[[inputs]]
+name = "output"
+type = "uint32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 72
+
+[expected_outputs.arrays.output]
+type = "uint32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["numeric_representation"]
+tags = ["mixed_precision", "bit_manipulation"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

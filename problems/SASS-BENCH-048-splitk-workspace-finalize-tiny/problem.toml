@@ -1,0 +1,119 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-048-splitk-workspace-finalize-tiny"
+name = "Split-K workspace finalize"
+description = "Two CTAs compute split-K partial accumulators for the same output tile and write them into a workspace. A finalize CTA waits for both partial slices, reduces them, then applies groupwise quantization and packs the final result. Correct answers require following both the multi-CTA workspace protocol and the quantized epilogue."
+
+[datagen]
+seed = 42
+target = "input"
+n = 264
+output_fn = "splitk_workspace_finalize_tiny"
+
+[[variants]]
+name = "balanced"
+
+[[variants]]
+name = "skewed"
+
+[[variants]]
+name = "signed_mix"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 3
+n = 4
+bits = 32
+
+[[extract.probes]]
+instr = 14
+reg = "R0"
+cta = 0
+
+[[extract.probes]]
+instr = 21
+reg = "R11"
+cta = 0
+
+[[extract.probes]]
+instr = 14
+reg = "R0"
+cta = 1
+
+[[extract.probes]]
+instr = 21
+reg = "R11"
+cta = 1
+
+[[extract.probes]]
+instr = 61
+reg = "R4"
+cta = 2
+
+[[extract.probes]]
+instr = 77
+reg = "R13"
+cta = 2
+
+[[extract.probes]]
+instr = 79
+reg = "R13"
+cta = 2
+
+[[extract.probes]]
+instr = 106
+reg = "R13"
+cta = 2
+
+[[extract.probes]]
+instr = 120
+reg = "R10"
+cta = 2
+
+[[extract.probes]]
+instr = 127
+reg = "R7"
+cta = 2
+
+[launch]
+grid = [3, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "float*"
+
+[[inputs]]
+name = "workspace"
+type = "float*"
+
+[[inputs]]
+name = "ready"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "uint32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 264
+
+[expected_outputs.arrays.output]
+type = "uint32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["parallel_coordination", "memory_hierarchy", "numeric_representation"]
+tags = ["multi_cta", "global_memory_synchronization", "global_atomics", "mixed_precision", "bit_manipulation"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

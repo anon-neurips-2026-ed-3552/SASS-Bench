@@ -1,0 +1,87 @@
+# Per [[ADR-0002]], [[ADR-0003]]: single source of truth for benchmark problem.
+
+[problem]
+id = "SASS-BENCH-007-popcount"
+name = "Bitwise population count with warp reduction"
+description = "SWAR popcount via LOP3.LUT bit manipulation + butterfly warp reduction with divergent zero-skip"
+
+[datagen]
+seed = 42
+target = "data"
+n = 32
+output_fn = "popcount_sum"
+
+[[variants]]
+name = "dense"
+min = 2147483648  # 0x80000000
+max = 4294967295  # 0xFFFFFFFF
+
+[[variants]]
+name = "sparse"
+min = 0
+max = 255
+
+[[variants]]
+name = "mixed"
+min = 0
+max = 4294967295  # 0xFFFFFFFF
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "result"
+arg_idx = 1
+n = 1
+bits = 32
+
+[[extract.probes]]
+instr = 10
+reg = "R2"
+
+[[extract.probes]]
+instr = 15
+reg = "R3"
+
+[[extract.probes]]
+instr = 24
+reg = "R0"
+
+[[extract.probes]]
+instr = 28
+reg = "R3"
+
+[[extract.probes]]
+instr = 38
+reg = "R7"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "data"
+type = "uint32*"
+
+[[inputs]]
+name = "result"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 32
+
+[expected_outputs.arrays.result]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["resource_pressure", "control_flow"]
+tags = ["register_pressure", "control_flow_divergence"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

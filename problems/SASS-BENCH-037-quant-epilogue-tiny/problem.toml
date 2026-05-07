@@ -1,0 +1,89 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-037-quant-epilogue-tiny"
+name = "Tiny quantized epilogue"
+description = "A single warp performs a small GEMM-style epilogue: accumulated FP32 values are scaled, biased, rounded, clamped to int8 range, and stored as packed bytes. Correct answers require following a realistic post-accumulation quantization path rather than a standalone conversion."
+
+[datagen]
+seed = 42
+target = "input"
+n = 128
+output_fn = "quant_epilogue_tiny"
+
+[[variants]]
+name = "smooth"
+
+[[variants]]
+name = "clamp_heavy"
+
+[[variants]]
+name = "signed_mix"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 32
+bits = 8
+
+[[extract.probes]]
+instr = 7
+reg = "R0"
+
+[[extract.probes]]
+instr = 8
+reg = "R3"
+
+[[extract.probes]]
+instr = 9
+reg = "R7"
+
+[[extract.probes]]
+instr = 10
+reg = "R0"
+
+[[extract.probes]]
+instr = 14
+reg = "R0"
+
+[[extract.probes]]
+instr = 15
+reg = "R8"
+
+[[extract.probes]]
+instr = 17
+reg = "R7"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "float*"
+
+[[inputs]]
+name = "output"
+type = "uint8*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 128
+
+[expected_outputs.arrays.output]
+type = "uint8"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["numeric_representation"]
+tags = ["mixed_precision", "bit_manipulation"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

@@ -1,0 +1,118 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-050-moe-routing-finalize-tiny"
+name = "Tiny MoE routing finalize"
+description = "Two producer CTAs route token metadata into expert buckets and atomically accumulate per-expert counts. A finalize CTA waits for both producers, then reads the stable counts and emits expert counts plus prefix offsets. Correct answers require following the producer routing path and the finalize summary path together."
+
+[datagen]
+seed = 42
+target = "input"
+n = 128
+output_fn = "moe_routing_finalize_tiny"
+
+[[variants]]
+name = "balanced_experts"
+
+[[variants]]
+name = "hot_expert"
+
+[[variants]]
+name = "signed_scores"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 4
+n = 8
+bits = 32
+
+[[extract.probes]]
+instr = 9
+reg = "R9"
+cta = 0
+
+[[extract.probes]]
+instr = 21
+reg = "R4"
+cta = 0
+
+[[extract.probes]]
+instr = 30
+reg = "R4"
+cta = 0
+
+[[extract.probes]]
+instr = 35
+reg = "R9"
+cta = 0
+
+[[extract.probes]]
+instr = 9
+reg = "R9"
+cta = 1
+
+[[extract.probes]]
+instr = 35
+reg = "R9"
+cta = 1
+
+[[extract.probes]]
+instr = 66
+reg = "R5"
+cta = 2
+
+[[extract.probes]]
+instr = 81
+reg = "R5"
+cta = 2
+
+[[extract.probes]]
+instr = 82
+reg = "R9"
+cta = 2
+
+[launch]
+grid = [3, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "int32*"
+
+[[inputs]]
+name = "workspace"
+type = "int32*"
+
+[[inputs]]
+name = "counts"
+type = "int32*"
+
+[[inputs]]
+name = "ready"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 128
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["parallel_coordination", "memory_hierarchy", "addressing_layout"]
+tags = ["multi_cta", "global_atomics", "global_memory_synchronization", "indirect_addressing"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

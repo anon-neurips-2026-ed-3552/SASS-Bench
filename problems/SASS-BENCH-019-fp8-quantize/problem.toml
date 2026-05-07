@@ -1,0 +1,86 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-019-fp8-quantize"
+name = "FP8 E4M3 quantize-accumulate"
+description = "Quantize float32 to FP8 E4M3 (lossy, SATFINITE), dequantize back, warp-reduce sum. Tests F2FP conversion, E4M3 rounding, saturation at ±448."
+
+[datagen]
+seed = 42
+target = "data"
+n = 64
+output_fn = "fp8_quantize"
+
+[[variants]]
+name = "positive"
+min = 0.0
+max = 500.0
+
+[[variants]]
+name = "signed"
+min = -500.0
+max = 500.0
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "result"
+arg_idx = 1
+n = 1
+bits = 32
+
+[[extract.probes]]
+instr = 256
+reg = "R2"
+
+[[extract.probes]]
+instr = 259
+reg = "R3"
+
+[[extract.probes]]
+instr = 260
+reg = "R4"
+
+[[extract.probes]]
+instr = 264
+reg = "R3"
+
+[[extract.probes]]
+instr = 270
+reg = "R6"
+
+[[extract.probes]]
+instr = 274
+reg = "R7"
+
+[launch]
+grid = [1, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "data"
+type = "float32*"
+
+[[inputs]]
+name = "result"
+type = "float32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 64
+
+[expected_outputs.arrays.result]
+type = "float32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["numeric_representation", "parallel_coordination"]
+tags = ["mixed_precision", "warp_primitives"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

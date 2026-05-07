@@ -1,0 +1,87 @@
+# Per [[ADR-0002]], [[ADR-0003]]: single source of truth for benchmark problem.
+
+[problem]
+id = "SASS-BENCH-006-stencil"
+name = "1D Jacobi stencil with shared-memory halo"
+description = "1D multi-pass stencil with halo loading, dense FFMA chain, and predicated boundary handling"
+
+[datagen]
+seed = 42
+target = "input"
+n = 256
+output_fn = "stencil"
+
+[[variants]]
+name = "positive"
+min = 1
+max = 100
+
+[[variants]]
+name = "signed"
+min = -100
+max = 100
+
+[[variants]]
+name = "small"
+min = -10
+max = 10
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 1
+n = 256
+bits = 32
+
+[[extract.probes]]
+instr = 6
+reg = "R5"
+
+[[extract.probes]]
+instr = 22
+reg = "R4"
+
+[[extract.probes]]
+instr = 28
+reg = "R5"
+
+[[extract.probes]]
+instr = 38
+reg = "R13"
+
+[[extract.probes]]
+instr = 58
+reg = "R3"
+
+[launch]
+grid = [1, 1, 1]
+block = [256, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "input"
+type = "float32*"
+
+[[inputs]]
+name = "output"
+type = "float32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 256
+
+[expected_outputs.arrays.output]
+type = "float32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["memory_hierarchy", "control_flow"]
+tags = ["shared_memory", "control_flow_divergence"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"

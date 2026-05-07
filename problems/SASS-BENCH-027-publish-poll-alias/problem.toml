@@ -1,0 +1,122 @@
+# Per [[ADR-0002]], [[ADR-0003]]
+
+[problem]
+id = "SASS-BENCH-027-publish-poll-alias"
+name = "Multi-CTA publish/poll with aliased output"
+description = "CTA 1 publishes transformed values into a mailbox and sets a ready flag. CTA 0 polls the flag, consumes the mailbox, mixes the consumed values with its own tile, and writes results through an alias map into permuted output slots."
+
+[datagen]
+seed = 42
+target = "data"
+n = 96
+output_fn = "publish_poll_alias"
+
+[[variants]]
+name = "permuted"
+
+[[variants]]
+name = "signed_mix"
+
+[[variants]]
+name = "clustered_alias"
+
+[extract]
+target_warp = -1
+
+# Per [[RFC-0001:C-OUTPUT-CAPTURE]]: GPU ground truth for all problems.
+[[extract.outputs]]
+name = "output"
+arg_idx = 3
+n = 32
+bits = 32
+
+# R0 first written by LDG.E at instr=11; values captured here are NVBit
+# instrumentation-handler residue, not derivable from kernel + input.
+# Disabled pending re-extraction on sm_120 hardware (probe should move
+# to instr >= 11).
+[[extract.probes]]
+instr = 9
+reg = "R0"
+cta = 1
+disabled = true
+
+# R5 = data_idx (cta * 32 + tid) — derivable from launch parameters.
+[[extract.probes]]
+instr = 16
+reg = "R5"
+cta = 1
+
+# R4 carries the runtime-allocated `output[]` pointer low half. Pointer
+# values depend on the cudaMalloc allocator and are not derivable from
+# kernel + input. Disabled pending re-extraction.
+[[extract.probes]]
+instr = 36
+reg = "R4"
+cta = 0
+disabled = true
+
+# R6 = per-lane `output[]` pointer derived from the same runtime-allocated
+# base address as R4 above. Disabled pending re-extraction.
+[[extract.probes]]
+instr = 42
+reg = "R6"
+cta = 0
+disabled = true
+
+# R3 first written by LDG.E at instr=45; the uniform 0xDA1 = 3489 captured
+# here is suspicious of an instrumentation-handler marker, not kernel
+# state. Disabled pending re-extraction.
+[[extract.probes]]
+instr = 43
+reg = "R3"
+cta = 0
+disabled = true
+
+# R9 = mixed value (R6 + R0*5 + R9*-7) — derivable from kernel + input.
+[[extract.probes]]
+instr = 48
+reg = "R9"
+cta = 0
+point = "before"
+
+[launch]
+grid = [2, 1, 1]
+block = [32, 1, 1]
+shared_mem_bytes = 0
+
+[[inputs]]
+name = "data"
+type = "int32*"
+
+[[inputs]]
+name = "alias_map"
+type = "int32*"
+
+[[inputs]]
+name = "mailbox"
+type = "int32*"
+
+[[inputs]]
+name = "output"
+type = "int32*"
+
+[[inputs]]
+name = "ready"
+type = "int32*"
+
+[[inputs]]
+name = "n"
+type = "int32"
+value = 64
+
+[expected_outputs.arrays.output]
+type = "int32"
+
+[metadata]
+source_language = "CUDA C++"
+primary_dimensions = ["parallel_coordination", "memory_hierarchy", "addressing_layout"]
+tags = ["multi_cta", "global_memory_synchronization", "indirect_addressing"]
+sm_arch = "sm_120"
+nvbit_version = "1.7.7.3"
+driver_version = "590.48"
+cuda_toolkit_version = "13.2"
